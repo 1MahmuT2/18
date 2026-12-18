@@ -1,0 +1,3350 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>18'imiz Kutlu Olsun ✨</title>
+
+  <!-- Google Fonts (Turkish latin-ext support) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500;1,600;1,700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            velvet: '#140912',
+            velvetmid: '#261020',
+            velvetdeep: '#180b16',
+            roseglow: '#ff4d7d',
+            blush: '#ff7597',
+            rosegold: '#ff85a8',
+            honeygold: '#ffd166',
+            champagne: '#f6c978',
+            ivory: '#fff4f7',
+          },
+          fontFamily: {
+            display: ['"Playfair Display"', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            hand: ['"Caveat"', 'cursive'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --velvet-1: #140912;
+      --velvet-2: #261020;
+      --velvet-3: #180b16;
+      --rose-glow: #ff4d7d;
+      --rose-gold: #ff85a8;
+      --honey-gold: #ffd166;
+      --champagne: #f6c978;
+      --ivory: #fff4f7;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: var(--ivory);
+      background: radial-gradient(circle at 50% 28%, #311428 0%, #261020 42%, #180b16 74%, #140912 100%);
+    }
+
+    /* Background Ambient & Foreground FX Canvases */
+    #ambientCanvas,
+    #fxCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    #ambientCanvas { z-index: 1; }
+    #fxCanvas { z-index: 55; }
+
+    /* Dynamic Cowboy Lasso SVG Overlay */
+    #lassoOverlay {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 44;
+      overflow: visible;
+    }
+
+    /* Glassmorphic Rose-Tinted Cards */
+    .rose-glass {
+      background: rgba(38, 16, 32, 0.74);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1.5px solid rgba(255, 160, 190, 0.26);
+      box-shadow:
+        0 24px 60px rgba(8, 2, 7, 0.62),
+        0 0 38px rgba(255, 77, 125, 0.14),
+        inset 0 1px 0 rgba(255, 224, 236, 0.16);
+    }
+
+    .glass-pill {
+      background: rgba(38, 16, 32, 0.68);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 160, 190, 0.28);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    /* =====================================================================
+     * SPLASH CURTAIN (Audio Unlock)
+     * ===================================================================== */
+    #splashCurtain {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 50% 40%, rgba(49, 20, 40, 0.96) 0%, rgba(20, 9, 18, 0.99) 75%);
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #splashCurtain.hide {
+      opacity: 0;
+      transform: scale(1.06);
+      pointer-events: none;
+    }
+
+    @keyframes heartPulse {
+      0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(255, 77, 125, 0.45), 0 0 42px rgba(255, 133, 168, 0.3);
+      }
+      50% {
+        transform: scale(1.045);
+        box-shadow: 0 0 0 18px rgba(255, 77, 125, 0), 0 0 64px rgba(246, 201, 120, 0.4);
+      }
+    }
+    .splash-btn {
+      animation: heartPulse 2.4s ease-in-out infinite;
+      background: linear-gradient(135deg, rgba(255, 77, 125, 0.34), rgba(246, 201, 120, 0.24));
+      border: 1.5px solid rgba(255, 180, 205, 0.65);
+      backdrop-filter: blur(12px);
+    }
+
+    /* =====================================================================
+     * FULL-SCREEN SCENE LAYERS
+     * ===================================================================== */
+    .scene-layer {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      z-index: 15;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .scene-layer.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .scene-layer.exit-fade {
+      opacity: 0;
+      transform: translateY(-28px) scale(0.98);
+      pointer-events: none;
+    }
+
+    /* =====================================================================
+     * SCENE 1: 100% VISIBLE KINETIC TYPEWRITER
+     * ===================================================================== */
+    .tw-cursor {
+      display: inline-block;
+      width: 2.5px;
+      height: 1.05em;
+      background: linear-gradient(180deg, #ffd166, #ff4d7d);
+      border-radius: 2px;
+      margin-left: 3px;
+      vertical-align: -0.14em;
+      box-shadow: 0 0 12px rgba(255, 133, 168, 0.95), 0 0 20px rgba(255, 209, 102, 0.6);
+      animation: blinkCursor 0.72s ease-in-out infinite;
+    }
+    @keyframes blinkCursor {
+      0%, 48% { opacity: 1; }
+      56%, 100% { opacity: 0.15; }
+    }
+
+    .tw-letter {
+      display: inline;
+      animation: letterGlowIn 0.28s ease-out forwards;
+    }
+    @keyframes letterGlowIn {
+      0% {
+        text-shadow: 0 0 18px rgba(255, 209, 102, 0.95), 0 0 28px rgba(255, 77, 125, 0.7);
+      }
+      100% {
+        text-shadow: 0 0 8px rgba(255, 133, 168, 0.22);
+      }
+    }
+
+    /* Honey-gold glowing shimmer (safe solid color + animated glow so text NEVER disappears) */
+    .honey-glow-text {
+      color: #ffd166;
+      text-shadow: 0 0 14px rgba(255, 209, 102, 0.55), 0 0 28px rgba(246, 168, 40, 0.35);
+      animation: honeyPulse 2.4s ease-in-out infinite;
+    }
+    @keyframes honeyPulse {
+      0%, 100% { color: #ffd166; text-shadow: 0 0 12px rgba(255, 209, 102, 0.5), 0 0 26px rgba(246, 168, 40, 0.32); }
+      50% { color: #ffeaad; text-shadow: 0 0 20px rgba(255, 209, 102, 0.85), 0 0 36px rgba(255, 165, 50, 0.5); }
+    }
+
+    .finale-title-glow {
+      color: #fff4f7;
+      text-shadow: 0 0 18px rgba(255, 77, 125, 0.65), 0 0 36px rgba(246, 201, 120, 0.35);
+    }
+
+    #honeyBadge {
+      opacity: 0;
+      transform: scale(0.5) rotate(-10deg);
+      transition: opacity 0.5s ease, transform 0.6s cubic-bezier(0.22, 1.4, 0.36, 1);
+    }
+    #honeyBadge.show {
+      opacity: 1;
+      transform: scale(1) rotate(0deg);
+    }
+    @keyframes honeyBob {
+      0%, 100% { transform: translateY(0) rotate(-3deg); }
+      50% { transform: translateY(-5px) rotate(4deg); }
+    }
+    .honey-bob { animation: honeyBob 2.6s ease-in-out infinite; }
+
+    #s1Underline {
+      width: 0%;
+      height: 2.5px;
+      margin: 14px auto 0;
+      border-radius: 999px;
+      background: linear-gradient(90deg, transparent, #ff4d7d, #ffd166, #ff4d7d, transparent);
+      box-shadow: 0 0 14px rgba(255, 77, 125, 0.75);
+      transition: width 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #s1Underline.sweep { width: 82%; }
+
+    /* =====================================================================
+     * SCENE 2: TEL ALİ, EXCUSES BOX, COWBOY LASSO
+     * ===================================================================== */
+    .excuse-row {
+      position: relative;
+      opacity: 0;
+      transform: translateY(14px) scale(0.96);
+      transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .excuse-row.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+    /* Metin damga ile çakışmasın diye sağdan boşluk; çizilince sadece metin solar */
+    .excuse-row > .excuse-text {
+      display: block;
+      padding-right: 62px;
+      transition: opacity 0.4s ease;
+    }
+    .excuse-row.busted > .excuse-text { opacity: 0.42; }
+    @keyframes rowWobble {
+      0%, 100% { transform: translateX(0); }
+      22% { transform: translateX(-6px); }
+      50% { transform: translateX(5px); }
+      76% { transform: translateX(-3px); }
+    }
+    .excuse-row.shake { animation: rowWobble 0.38s ease; }
+
+    .strike-line {
+      position: absolute;
+      left: 10px;
+      right: 10px;
+      top: 50%;
+      height: 2.5px;
+      border-radius: 99px;
+      background: linear-gradient(90deg, #ff4d7d, #ff1e56);
+      box-shadow: 0 0 10px rgba(255, 30, 86, 0.8);
+      transform-origin: left center;
+      transform: scaleX(0) rotate(-0.8deg);
+      transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+    .excuse-row.busted .strike-line { transform: scaleX(1) rotate(-0.8deg); }
+
+    .stamp-badge {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%) rotate(-12deg) scale(1.8);
+      opacity: 0;
+      padding: 2px 7px;
+      border-radius: 6px;
+      border: 1.5px solid #ff4d7d;
+      background: rgba(24, 9, 18, 0.94);
+      color: #ff7597;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      box-shadow: 0 0 12px rgba(255, 77, 125, 0.45);
+      transition: opacity 0.22s ease, transform 0.34s cubic-bezier(0.34, 1.56, 0.64, 1);
+      pointer-events: none;
+    }
+    .excuse-row.busted .stamp-badge {
+      opacity: 1;
+      transform: translateY(-50%) rotate(-8deg) scale(1);
+    }
+
+    /* Zemin çizgisi: Ali ve kutu aynı zeminde ilerler */
+    #s2Floor {
+      position: absolute;
+      left: 50%;
+      width: 150vw;
+      height: 2px;
+      transform: translateX(-50%) scaleX(0);
+      opacity: 0;
+      background: linear-gradient(90deg, transparent, rgba(255, 133, 168, 0.75) 22%, rgba(255, 209, 102, 0.65) 50%, rgba(255, 133, 168, 0.75) 78%, transparent);
+      box-shadow: 0 0 14px rgba(255, 77, 125, 0.55);
+      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease;
+      pointer-events: none;
+      z-index: 2;
+    }
+    #s2Floor.on { opacity: 1; transform: translateX(-50%) scaleX(1); }
+
+    /* Sahne 2 konuşma balonu (Ali'nin başının üstünde, kuyruğu ona bakar) */
+    #s2Bubble {
+      position: absolute;
+      z-index: 40;
+      width: max-content;
+      max-width: 230px;
+      padding: 6px 14px;
+      border-radius: 18px;
+      background: rgba(255, 244, 247, 0.97);
+      color: #2b0f22;
+      font-family: 'Caveat', cursive;
+      font-size: 19px;
+      font-weight: 700;
+      line-height: 1.15;
+      text-align: center;
+      border: 2px solid #ff85a8;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4), 0 0 16px rgba(255, 133, 168, 0.5);
+      pointer-events: none;
+      opacity: 0;
+      transform: scale(0.6) translateY(8px);
+      transform-origin: var(--tail, 50%) 100%;
+      transition: opacity 0.25s ease, transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    #s2Bubble.show { opacity: 1; transform: none; }
+    #s2Bubble::after {
+      content: '';
+      position: absolute;
+      left: var(--tail, 50%);
+      bottom: -9px;
+      width: 13px;
+      height: 13px;
+      background: rgba(255, 244, 247, 0.97);
+      border-right: 2px solid #ff85a8;
+      border-bottom: 2px solid #ff85a8;
+      border-radius: 0 0 4px 0;
+      transform: translateX(-50%) rotate(45deg);
+    }
+
+    /* Tel Ali SVG Animations */
+    #telAliWrap {
+      position: absolute;
+      width: 96px;
+      height: 118px;
+      pointer-events: none;
+      z-index: 30;
+      transform-origin: 50% 90%;
+      will-change: transform, left, top;
+    }
+    @keyframes walkL { 0%, 100% { transform: rotate(-18deg); } 50% { transform: rotate(22deg); } }
+    @keyframes walkR { 0%, 100% { transform: rotate(22deg); } 50% { transform: rotate(-18deg); } }
+    @keyframes headBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2.5px); } }
+    .ali-pushing #aliLegL { transform-origin: 48px 72px; animation: walkL 0.36s ease-in-out infinite; }
+    .ali-pushing #aliLegR { transform-origin: 48px 72px; animation: walkR 0.36s ease-in-out infinite; }
+    .ali-pushing #aliBodyGroup { transform-origin: 48px 72px; transform: rotate(15deg); }
+    .ali-pushing #aliHeadGroup { animation: headBob 0.36s ease-in-out infinite; }
+
+    @keyframes swingL { 0%, 100% { transform: rotate(-18deg); } 50% { transform: rotate(26deg); } }
+    @keyframes swingR { 0%, 100% { transform: rotate(26deg); } 50% { transform: rotate(-18deg); } }
+    .ali-sitting #aliSitLegL,
+    .s4-ali-sitting .s4-leg-l { transform-origin: 48px 74px; animation: swingL 0.72s ease-in-out infinite; }
+    .ali-sitting #aliSitLegR,
+    .s4-ali-sitting .s4-leg-r { transform-origin: 54px 74px; animation: swingR 0.72s ease-in-out infinite; }
+
+    @keyframes headShake {
+      0%, 100% { transform: translateX(0) rotate(0deg); }
+      20% { transform: translateX(-4px) rotate(-10deg); }
+      45% { transform: translateX(4px) rotate(10deg); }
+      70% { transform: translateX(-3px) rotate(-7deg); }
+      85% { transform: translateX(3px) rotate(7deg); }
+    }
+    .ali-shake-head #aliHeadGroup { transform-origin: 48px 34px; animation: headShake 0.6s ease-in-out 2; }
+
+    #cowboyHat {
+      opacity: 0;
+      transform: translateY(-28px) rotate(-14deg);
+      transition: opacity 0.45s ease, transform 0.6s cubic-bezier(0.22, 1.4, 0.36, 1);
+    }
+    #cowboyHat.worn { opacity: 1; transform: translateY(0) rotate(0); }
+
+    @keyframes spinLasso {
+      0% { transform: scaleX(1) rotate(0deg); }
+      50% { transform: scaleX(0.86) rotate(180deg); }
+      100% { transform: scaleX(1) rotate(360deg); }
+    }
+    #spinLassoGroup { opacity: 0; transition: opacity 0.25s ease; }
+    #spinLassoGroup.spinning { opacity: 1; }
+    #spinLassoLoop { transform-origin: 64px 12px; animation: spinLasso 0.35s linear infinite; }
+
+    @keyframes sweatDrop {
+      0% { opacity: 0; transform: translate(0, 0) scale(0.6); }
+      30% { opacity: 1; }
+      100% { opacity: 0; transform: translate(-10px, 12px) scale(1.1); }
+    }
+    .sweat-active .sweat-dot { animation: sweatDrop 0.65s ease-out infinite; }
+    .sweat-active .sweat-dot:nth-child(2) { animation-delay: 0.28s; }
+
+    @keyframes heartFloat {
+      0%, 100% { transform: translateY(0) scale(1); opacity: 0.95; }
+      50% { transform: translateY(-7px) scale(1.14); opacity: 1; }
+    }
+    #aliHeart { opacity: 0; transition: opacity 0.45s ease; }
+    #aliHeart.show { opacity: 1; animation: heartFloat 1.8s ease-in-out infinite; }
+
+    /* Top-right "GERÇEK 💛" Card */
+    #gercekCard {
+      position: fixed;
+      top: 66px;
+      right: 16px;
+      z-index: 38;
+      width: 132px;
+      border-radius: 20px;
+      background: linear-gradient(145deg, rgba(255, 133, 168, 0.28), rgba(255, 209, 102, 0.16), rgba(38, 16, 32, 0.92));
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1.5px solid rgba(255, 209, 102, 0.72);
+      box-shadow: 0 0 28px rgba(255, 77, 125, 0.42), 0 12px 32px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      transform: translate(30px, -20px) scale(0.72) rotate(6deg);
+      pointer-events: none;
+      transition: opacity 0.55s ease, transform 0.65s cubic-bezier(0.22, 1.35, 0.36, 1);
+    }
+    #gercekCard.peek { opacity: 1; transform: translate(0, 0) scale(1) rotate(3deg); }
+
+    /* =====================================================================
+     * DREAMY CLOUD WIPE TRANSITION (Scene 2 -> Scene 3)
+     * ===================================================================== */
+    #cloudWipe {
+      position: fixed;
+      inset: 0;
+      z-index: 65;
+      pointer-events: none;
+      overflow: hidden;
+      opacity: 0;
+      transition: opacity 0.6s ease;
+    }
+    #cloudWipe.closing { opacity: 1; }
+    #cloudWipe.parting { opacity: 0; transition: opacity 1.1s ease 0.35s; }
+
+    .cloud-bg {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 40%, rgba(74, 28, 56, 0.96) 0%, rgba(28, 12, 24, 0.99) 75%);
+      opacity: 0;
+      transition: opacity 1.1s ease;
+    }
+    #cloudWipe.closing .cloud-bg { opacity: 1; }
+    #cloudWipe.parting .cloud-bg { opacity: 0; transition: opacity 0.9s ease; }
+
+    .cloud-bank {
+      position: absolute;
+      will-change: transform, opacity;
+      transition: transform 1.25s cubic-bezier(0.22, 1, 0.36, 1), opacity 1s ease;
+    }
+    .cloud-left { left: -18%; top: 10%; width: 78vw; max-width: 680px; transform: translateX(-115%); opacity: 0; }
+    .cloud-right { right: -18%; top: 20%; width: 80vw; max-width: 700px; transform: translateX(115%); opacity: 0; }
+    .cloud-bottom { left: -10%; bottom: -10%; width: 120vw; transform: translateY(115%); opacity: 0; }
+
+    #cloudWipe.closing .cloud-left { transform: translateX(0%); opacity: 0.96; }
+    #cloudWipe.closing .cloud-right { transform: translateX(0%); opacity: 0.94; }
+    #cloudWipe.closing .cloud-bottom { transform: translateY(0%); opacity: 0.98; }
+
+    #cloudWipe.parting .cloud-left { transform: translateX(-115%); opacity: 0; }
+    #cloudWipe.parting .cloud-right { transform: translateX(115%); opacity: 0; }
+    #cloudWipe.parting .cloud-bottom { transform: translateY(115%); opacity: 0; }
+
+    /* =====================================================================
+     * SCENE 3: TEL ALİ FLING ARENA
+     * ===================================================================== */
+    #arenaBox {
+      position: relative;
+      width: 100%;
+      max-width: 480px;
+      height: clamp(230px, calc(100dvh - 350px), 420px);
+      border-radius: 28px;
+      touch-action: none;
+      overflow: hidden;
+      cursor: grab;
+      background: radial-gradient(circle at 50% 50%, rgba(56, 22, 46, 0.62) 0%, rgba(24, 10, 20, 0.86) 100%);
+      border: 2px solid rgba(255, 160, 190, 0.28);
+      box-shadow: 0 20px 55px rgba(0, 0, 0, 0.55), inset 0 0 40px rgba(255, 77, 125, 0.08);
+      transition: transform 0.12s ease;
+    }
+    #arenaBox.holding { cursor: grabbing; }
+
+    .wall-glow {
+      position: absolute;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.28s ease-out;
+      z-index: 6;
+    }
+    .wall-glow.top { top: 0; left: 0; right: 0; height: 14px; background: linear-gradient(180deg, rgba(255, 77, 125, 0.85), transparent); }
+    .wall-glow.bottom { bottom: 0; left: 0; right: 0; height: 14px; background: linear-gradient(0deg, rgba(255, 77, 125, 0.85), transparent); }
+    .wall-glow.left { top: 0; bottom: 0; left: 0; width: 14px; background: linear-gradient(90deg, rgba(255, 209, 102, 0.85), transparent); }
+    .wall-glow.right { top: 0; bottom: 0; right: 0; width: 14px; background: linear-gradient(270deg, rgba(255, 209, 102, 0.85), transparent); }
+    .wall-glow.flash { opacity: 1; transition: opacity 0.04s ease-in; }
+
+    /* Okunabilir düşünce balonu: arenanın DIŞINDA, Ali'nin üstünde ayrı bir şeritte */
+    #thoughtStrip {
+      position: relative;
+      width: 100%;
+      height: 96px;
+      pointer-events: none;
+    }
+    #thoughtBubble {
+      position: absolute;
+      left: 50%;
+      top: 0;
+      width: min(100%, 372px);
+      min-height: 58px;
+      padding: 10px 18px;
+      border-radius: 26px;
+      background: rgba(255, 244, 247, 0.97);
+      color: #2b0f22;
+      font-family: 'Caveat', cursive;
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 1.15;
+      text-align: center;
+      border: 2px solid #ff85a8;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45), 0 0 20px rgba(255, 133, 168, 0.5);
+      opacity: 0;
+      transform: translateX(-50%) scale(0.7);
+      transform-origin: 50% 100%;
+      transition: opacity 0.25s ease, transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    #thoughtStrip.show #thoughtBubble { opacity: 1; transform: translateX(-50%) scale(1); }
+    #tbGhost { visibility: hidden; display: block; }
+    #tbLive {
+      position: absolute;
+      left: 18px;
+      right: 18px;
+      top: 10px;
+      bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .thought-dot {
+      position: absolute;
+      border-radius: 9999px;
+      background: rgba(255, 244, 247, 0.97);
+      border: 1.5px solid #ff85a8;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+    #thoughtStrip.show .thought-dot { opacity: 1; }
+
+    #arenaStatus {
+      position: absolute;
+      left: 50%;
+      top: 10px;
+      transform: translateX(-50%);
+      z-index: 8;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+      pointer-events: none;
+      background: rgba(24, 9, 18, 0.82);
+      border: 1px solid rgba(255, 209, 102, 0.5);
+      color: #ffd166;
+      transition: color 0.25s ease, border-color 0.25s ease;
+    }
+    #arenaStatus.dizzy { color: #ff9eb8; border-color: rgba(255, 133, 168, 0.65); }
+    #arenaStatus.held { color: #fff4f7; border-color: rgba(255, 244, 247, 0.6); }
+
+    #arenaFx { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 9; }
+    .impact-word {
+      position: absolute;
+      font-family: 'Caveat', cursive;
+      font-weight: 700;
+      font-size: 32px;
+      color: #ffd166;
+      text-shadow: 0 0 10px rgba(255, 77, 125, 0.95), 2px 2px 0 #7a0f33;
+      pointer-events: none;
+      white-space: nowrap;
+      animation: impactPop 0.75s ease-out forwards;
+    }
+    @keyframes impactPop {
+      0% { opacity: 0; transform: translate(-50%, -50%) scale(0.3) rotate(var(--r, -8deg)); }
+      22% { opacity: 1; transform: translate(-50%, -50%) scale(1.3) rotate(var(--r, -8deg)); }
+      100% { opacity: 0; transform: translate(-50%, -95%) scale(1) rotate(var(--r, -8deg)); }
+    }
+    #hitProgressBar.full { box-shadow: 0 0 14px rgba(255, 209, 102, 0.9); }
+
+    /* =====================================================================
+     * SCENE 4: YAVAŞ ÇEKİM MEKTUP, ÜSTTE OTURAN TEL ALİ
+     * ===================================================================== */
+    #scene4 {
+      justify-content: flex-start;
+      padding-top: 11rem;
+      transform: translateY(100dvh);
+      opacity: 0;
+    }
+    #scene4.rising {
+      transform: translateY(0);
+      opacity: 1;
+      transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.85s ease;
+    }
+
+    #letterCardWrap {
+      position: relative;
+      width: 100%;
+      max-width: 540px;
+      transition: transform 0.26s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    #letterCardWrap.dip-impact { transform: translateY(10px) scaleY(0.97) scaleX(1.015); }
+
+    #s4TelAli {
+      position: absolute;
+      top: -80px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-100vh);
+      width: 86px;
+      height: 102px;
+      z-index: 25;
+      pointer-events: none;
+    }
+    .s4-inner { display: block; transform-origin: 50% 100%; overflow: visible; }
+    @keyframes s4Squash {
+      0% { transform: scale(1, 1); }
+      30% { transform: scale(1.2, 0.76); }
+      65% { transform: scale(0.94, 1.1); }
+      100% { transform: scale(1, 1); }
+    }
+    @keyframes s4Hop {
+      0%, 100% { transform: translateY(0) scale(1, 1); }
+      35% { transform: translateY(-14px) scale(0.96, 1.06); }
+      72% { transform: translateY(1px) scale(1.07, 0.93); }
+    }
+    @keyframes s4Jolt {
+      0%, 100% { transform: rotate(0deg); }
+      15% { transform: translateX(-6px) rotate(-9deg); }
+      40% { transform: translateX(6px) rotate(8deg); }
+      65% { transform: translateX(-3px) rotate(-4deg); }
+    }
+    @keyframes s4Crouch { to { transform: scale(1.14, 0.78); } }
+    .s4-inner.squash { animation: s4Squash 0.5s ease-out; }
+    .s4-inner.hop { animation: s4Hop 0.6s ease-out; }
+    .s4-inner.jolt { animation: s4Jolt 0.55s ease-in-out; }
+    .s4-inner.crouch { animation: s4Crouch 0.5s ease-in-out forwards; }
+
+    #s4ReactionBubble {
+      position: absolute;
+      bottom: calc(100% + 64px);
+      left: 50%;
+      transform: translateX(-50%) scale(0.7);
+      opacity: 0;
+      width: max-content;
+      max-width: min(300px, 86vw);
+      text-align: center;
+      padding: 5px 13px;
+      border-radius: 16px;
+      background: rgba(255, 244, 247, 0.96);
+      color: #2b0f22;
+      font-family: 'Caveat', cursive;
+      font-size: 19px;
+      line-height: 1.15;
+      font-weight: 700;
+      border: 1.5px solid #ff85a8;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.38);
+      pointer-events: none;
+      z-index: 30;
+      transition: opacity 0.32s ease, transform 0.38s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    #s4ReactionBubble::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      bottom: -8px;
+      width: 12px;
+      height: 12px;
+      background: rgba(255, 244, 247, 0.96);
+      border-right: 1.5px solid #ff85a8;
+      border-bottom: 1.5px solid #ff85a8;
+      border-radius: 0 0 3px 0;
+      transform: translateX(-50%) rotate(45deg);
+    }
+    #s4ReactionBubble.show { opacity: 1; transform: translateX(-50%) scale(1); }
+
+    /* Mektup görünümü: ekran yüksekliğine göre, kart sıçramasın diye sabit alan */
+    #letterScroll {
+      max-height: clamp(110px, calc(100dvh - 505px), 330px);
+      overflow-y: auto;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(255, 133, 168, 0.4) transparent;
+    }
+    #letterScroll::-webkit-scrollbar { width: 5px; }
+    #letterScroll::-webkit-scrollbar-thumb {
+      background: rgba(255, 133, 168, 0.42);
+      border-radius: 99px;
+    }
+    #choiceSlot { width: 100%; max-width: 36rem; margin-top: 0.875rem; min-height: 196px; }
+
+    .choice-romantic {
+      color: #ff9eb8;
+      font-weight: 600;
+      text-decoration: underline;
+      text-decoration-color: rgba(255, 133, 168, 0.65);
+      text-underline-offset: 4px;
+      text-shadow: 0 0 12px rgba(255, 77, 125, 0.45);
+    }
+    .choice-tripli {
+      color: #ffd166;
+      font-style: italic;
+      font-weight: 600;
+      background: rgba(255, 209, 102, 0.12);
+      padding: 1px 6px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 209, 102, 0.25);
+    }
+    .choice-btn {
+      width: 100%;
+      text-align: left;
+      padding: 10px 14px;
+      border-radius: 16px;
+      background: rgba(255, 244, 247, 0.07);
+      border: 1px solid rgba(255, 160, 190, 0.24);
+      color: #fff4f7;
+      font-size: 13.5px;
+      line-height: 1.35;
+      transition: transform 0.18s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+    .choice-btn:hover {
+      background: rgba(255, 77, 125, 0.18);
+      border-color: rgba(255, 133, 168, 0.6);
+      transform: translateY(-1px);
+    }
+    .choice-btn:active { transform: scale(0.98); }
+
+    /* =====================================================================
+     * FİNAL: EKRANA DOĞRU BÜYÜYEN TEL ALİ VE ÖPÜCÜK
+     * ===================================================================== */
+    #kissStage {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      pointer-events: none;
+      visibility: hidden;
+    }
+    #kissStage.on { visibility: visible; }
+    #kissDim {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      background: radial-gradient(circle at 50% 45%, rgba(74, 24, 56, 0.6) 0%, rgba(20, 9, 18, 0.95) 72%);
+    }
+    #kissFlash {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      mix-blend-mode: screen;
+      background: radial-gradient(circle at var(--fx, 50%) var(--fy, 55%), rgba(255, 238, 245, 0.95) 0%, rgba(255, 133, 168, 0.55) 28%, transparent 60%);
+    }
+    .kiss-ripple {
+      position: absolute;
+      width: 120px;
+      height: 120px;
+      margin: -60px 0 0 -60px;
+      border-radius: 50%;
+      border: 3px solid rgba(255, 214, 228, 0.9);
+      box-shadow: 0 0 24px rgba(255, 133, 168, 0.8), inset 0 0 18px rgba(255, 133, 168, 0.5);
+      opacity: 0;
+    }
+    #kissAliWrap {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 260px;
+      height: 299px;
+      margin-left: -130px;
+      margin-top: -120px;
+      transform-origin: 50% 40%;
+      will-change: transform;
+      opacity: 0;
+    }
+    #kissAliSvg {
+      display: block;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      filter: drop-shadow(0 0 16px rgba(255, 133, 168, 0.5));
+    }
+    #kMouthPucker, #kHands { transform-box: fill-box; transform-origin: center; }
+
+    #kissEnd {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 230px 20px 0;
+      text-align: center;
+      overflow: hidden;
+    }
+    #kissEnd > * { opacity: 0; }
+    #kissMark {
+      width: 150px;
+      height: 88px;
+      flex: none;
+      transform-origin: center;
+      filter: drop-shadow(0 0 16px rgba(255, 77, 125, 0.75));
+    }
+    #kissActions { pointer-events: none; }
+    #kissActions.live { pointer-events: auto; }
+
+    /* Tablet (iPad vb.): daha geniş arena ve mektup kartı */
+    @media (min-width: 700px) and (min-height: 640px) {
+      #arenaBox { max-width: 640px; height: clamp(300px, calc(100dvh - 400px), 520px); }
+      #letterCardWrap { max-width: 660px; }
+      #choiceSlot { max-width: 44rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Background Music: Gigi Perez - Sailor Song -->
+  <audio id="bgMusic" loop preload="auto" src="sailor-song.mp3"></audio>
+
+  <!-- Ambient Velvet Bokeh, Sparkles & Hearts Canvas -->
+  <canvas id="ambientCanvas"></canvas>
+
+  <!-- Foreground Burst & Confetti Canvas -->
+  <canvas id="fxCanvas"></canvas>
+
+  <!-- Full-Screen Dynamic Cowboy Lasso SVG Overlay -->
+  <svg id="lassoOverlay" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <filter id="lassoGlow" x="-30%" y="-30%" width="160%" height="160%">
+        <feGaussianBlur stdDeviation="3" result="blur" />
+        <feMerge>
+          <feMergeNode in="blur" />
+          <feMergeNode in="SourceGraphic" />
+        </feMerge>
+      </filter>
+    </defs>
+    <g id="activeLassoGroup" opacity="0" filter="url(#lassoGlow)">
+      <path id="lassoRope" d="" fill="none" stroke="#ffd166" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 3" />
+      <path id="lassoRopeCore" d="" fill="none" stroke="#ff85a8" stroke-width="1.6" stroke-linecap="round" />
+      <ellipse id="lassoNoose" cx="0" cy="0" rx="0" ry="0" fill="none" stroke="#ffd166" stroke-width="3" />
+    </g>
+  </svg>
+
+  <!-- Discreet Top-Right Floating Audio Controls -->
+  <div class="fixed top-4 right-4 z-[95] flex items-center gap-2">
+    <label
+      id="mp3UploadBtn"
+      title="Sailor Song MP3 Yükle (Önizleme)"
+      class="glass-pill w-9 h-9 rounded-full flex items-center justify-center cursor-pointer text-honeygold/90 hover:scale-105 active:scale-95 transition-transform text-xs"
+    >
+      <span>🎵</span>
+      <input id="mp3FileInput" type="file" accept="audio/*" class="hidden" />
+    </label>
+    <button
+      id="muteBtn"
+      type="button"
+      aria-label="Sesi Aç / Kapat"
+      class="glass-pill w-10 h-10 rounded-full flex items-center justify-center text-ivory hover:scale-105 active:scale-95 transition-transform"
+    >
+      <span id="muteIcon" class="text-base">🔊</span>
+    </button>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- SPLASH OVERLAY                                                        -->
+  <!-- ===================================================================== -->
+  <div id="splashCurtain">
+    <div class="flex flex-col items-center text-center px-6 space-y-6">
+      <button
+        id="startBtn"
+        type="button"
+        class="splash-btn px-8 py-5 rounded-full text-ivory font-semibold tracking-wide text-base sm:text-lg flex items-center gap-2.5 cursor-pointer active:scale-95 transition-transform"
+      >
+        <span>Hazırsan Dokun</span>
+        <span class="text-xl">💌</span>
+      </button>
+      <p class="text-xs sm:text-sm text-rosegold/90 tracking-wide flex items-center gap-1.5">
+        <span>Sesi açmayı unutma</span>
+        <span>🎵</span>
+      </p>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- SCENE 1: KINETIC TYPEWRITER INTRO (100% VISIBLE)                      -->
+  <!-- ===================================================================== -->
+  <section id="scene1" class="scene-layer">
+    <div class="w-full max-w-2xl mx-auto px-4 sm:px-8 text-center flex flex-col items-center justify-center">
+      <!-- Cute Animated Honey Jar Badge -->
+      <div id="honeyBadge" class="mb-5 inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-honeygold/15 border border-honeygold/40 shadow-lg">
+        <span class="honey-bob text-xl leading-none">🍯</span>
+        <span class="text-xs font-medium tracking-wider text-honeygold">kristalize bal anı ✨</span>
+      </div>
+
+      <!-- Cleanly wrapped, always-visible responsive lines -->
+      <div class="w-full space-y-3 sm:space-y-4 overflow-visible">
+        <p id="s1Line1" class="font-sans font-light text-ivory leading-snug" style="font-size: clamp(1.05rem, 3.8vw, 1.55rem); min-height: 1.5em;"></p>
+        <p id="s1Line2" class="font-sans font-semibold honey-glow-text leading-snug" style="font-size: clamp(1.2rem, 4.4vw, 1.85rem); min-height: 1.5em;"></p>
+        <p id="s1Line3" class="font-display italic text-rosegold leading-snug" style="font-size: clamp(1.15rem, 4.2vw, 1.75rem); min-height: 1.5em;"></p>
+        <div class="pt-3 sm:pt-4">
+          <h1 id="s1Line4" class="font-display italic font-bold finale-title-glow leading-tight" style="font-size: clamp(1.65rem, 6.2vw, 3rem); min-height: 1.4em;"></h1>
+          <div id="s1Underline"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- SCENE 2: TEL ALİ, EXCUSES BOX & COWBOY LASSO                          -->
+  <!-- ===================================================================== -->
+  <section id="scene2" class="scene-layer">
+    <div id="scene2Stage" class="relative w-full max-w-md mx-auto flex flex-col items-center justify-center pt-28 sm:pt-24 pl-[46px]">
+
+      <!-- Zemin çizgisi + konuşma balonu -->
+      <div id="s2Floor"></div>
+      <div id="s2Bubble"></div>
+
+      <!-- Expressive Tel Ali SVG -->
+      <div id="telAliWrap" style="left: -140px; top: 120px;">
+        <svg id="telAliSvg" width="96" height="118" viewBox="0 0 96 118" fill="none" xmlns="http://www.w3.org/2000/svg" style="overflow: visible">
+          <defs>
+            <filter id="aliGlow" x="-20%" y="-20%" width="140%" height="140%">
+              <feGaussianBlur stdDeviation="1.5" result="b" />
+              <feMerge>
+                <feMergeNode in="b" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+          </defs>
+
+          <!-- Zemin gölgesi -->
+          <ellipse id="aliShadow" cx="50" cy="108" rx="22" ry="3.6" fill="rgba(0,0,0,0.42)" />
+
+          <!-- Floating Heart -->
+          <g id="aliHeart">
+            <path d="M48 6C45.5 2 40 3.2 40 7.2C40 11 48 15.5 48 15.5C48 15.5 56 11 56 7.2C56 3.2 50.5 2 48 6Z" fill="#ff4d7d" filter="url(#aliGlow)"/>
+          </g>
+
+          <!-- Spinning Lasso Above Head -->
+          <g id="spinLassoGroup" filter="url(#aliGlow)">
+            <line x1="65" y1="36" x2="64" y2="12" stroke="#ffd166" stroke-width="2.2" stroke-linecap="round"/>
+            <ellipse id="spinLassoLoop" cx="64" cy="12" rx="22" ry="6.5" fill="none" stroke="#ffd166" stroke-width="2.4" stroke-dasharray="5 2.5"/>
+          </g>
+
+          <!-- Sweat Drops -->
+          <g id="aliSweat">
+            <circle class="sweat-dot" cx="26" cy="28" r="2.3" fill="#90e0ef" opacity="0"/>
+            <circle class="sweat-dot" cx="21" cy="36" r="1.8" fill="#90e0ef" opacity="0"/>
+          </g>
+
+          <g id="aliBodyGroup" stroke="#fff4f7" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" filter="url(#aliGlow)">
+            <g id="aliHeadGroup">
+              <!-- Cowboy Hat -->
+              <g id="cowboyHat" stroke="none">
+                <ellipse cx="48" cy="23" rx="19" ry="4.2" fill="#f6c978"/>
+                <path d="M36 22C36 14 40 11 44 12.5C46.5 13.5 49.5 13.5 52 12.5C56 11 60 14 60 22Z" fill="#ffd166"/>
+                <path d="M37 21H59" stroke="#ff4d7d" stroke-width="2.2" stroke-linecap="round"/>
+              </g>
+              <circle cx="48" cy="34" r="11.5" fill="rgba(38, 16, 32, 0.9)" />
+              <path d="M42 23.5C43 19.5 47 19 48 22.5C49.5 18.5 54 19.5 53.5 23.8" stroke-width="2.4" fill="none"/>
+
+              <!-- Expressions -->
+              <g id="faceEffort" stroke-width="1.8">
+                <path d="M44 32L46.5 33.5L44 35" fill="none"/>
+                <path d="M53.5 32L51 33.5L53.5 35" fill="none"/>
+                <path d="M46 39.5Q48.5 37.5 51 39.5" fill="none"/>
+              </g>
+              <g id="faceCheeky" stroke-width="1.8" opacity="0">
+                <circle cx="44.5" cy="32.5" r="1.3" fill="#fff4f7" stroke="none"/>
+                <circle cx="52" cy="32.5" r="1.3" fill="#fff4f7" stroke="none"/>
+                <path d="M44.5 37.5Q48.5 42 52.5 37.5" fill="none"/>
+              </g>
+              <g id="faceSheepish" stroke-width="1.8" opacity="0">
+                <circle cx="44.5" cy="33" r="1.4" fill="#fff4f7" stroke="none"/>
+                <circle cx="52" cy="33" r="1.4" fill="#fff4f7" stroke="none"/>
+                <path d="M42.5 29.5L46 30.5" fill="none"/>
+                <path d="M54 29.5L50.5 30.5" fill="none"/>
+                <ellipse cx="48.5" cy="39.2" rx="2.3" ry="1.6" fill="none"/>
+              </g>
+              <g id="faceWarm" stroke-width="1.9" opacity="0">
+                <path d="M43 33Q45 30.8 47 33" fill="none"/>
+                <path d="M50 33Q52 30.8 54 33" fill="none"/>
+                <path d="M44.5 37.5Q48.5 41.5 52.5 37.5" fill="none" stroke="#ff7597"/>
+              </g>
+            </g>
+
+            <line x1="48" y1="46" x2="48" y2="73" />
+
+            <!-- Arms -->
+            <g id="armsPush">
+              <path d="M48 53L65 50L78 52" fill="none"/>
+              <path d="M48 56L64 59L77 58" fill="none"/>
+            </g>
+            <g id="armsSit" opacity="0">
+              <path d="M48 53L36 64L38 74" fill="none"/>
+              <path d="M48 53L60 64L58 74" fill="none"/>
+            </g>
+            <g id="armsLasso" opacity="0">
+              <path d="M48 53L35 62L33 70" fill="none"/>
+              <path d="M48 53L62 44L66 35" fill="none"/>
+              <circle id="aliHandAnchor" cx="66" cy="35" r="2.2" fill="#ffd166" stroke="none"/>
+            </g>
+            <g id="armsJump" opacity="0">
+              <path d="M48 53L35 43L31 29" fill="none"/>
+              <path d="M48 53L61 43L65 29" fill="none"/>
+            </g>
+
+            <!-- Legs -->
+            <g id="legsStand">
+              <path id="aliLegL" d="M48 73L41 91L38 106" fill="none"/>
+              <path id="aliLegR" d="M48 73L55 91L59 106" fill="none"/>
+            </g>
+            <g id="legsSit" opacity="0">
+              <path id="aliSitLegL" d="M48 73L58 79L55 98" fill="none"/>
+              <path id="aliSitLegR" d="M48 73L62 77L65 96" fill="none"/>
+            </g>
+          </g>
+        </svg>
+      </div>
+
+      <!-- Main Excuses Box -->
+      <div id="excuseBox" class="rose-glass relative w-full rounded-3xl p-5 sm:p-6" style="transform: translateX(-130vw);">
+        <div id="excuseHeader" class="text-center pb-3.5 mb-3.5 border-b border-rosegold/20 transition-opacity duration-500">
+          <h2 class="font-hand text-2xl sm:text-3xl font-bold text-honeygold tracking-wide">
+            Bahanem çoktan hazır sevgilim 😊
+          </h2>
+        </div>
+
+        <div id="excusesList" class="space-y-3 transition-opacity duration-500">
+          <div id="excuse0" class="excuse-row rounded-2xl bg-white/5 border border-white/10 px-4 py-3 text-sm text-ivory/95 leading-snug">
+            <span class="excuse-text">Telefonun saati geri kalmış olabilir...</span>
+            <div class="strike-line"></div>
+            <span class="stamp-badge">✗ YALAN</span>
+          </div>
+
+          <div id="excuse1" class="excuse-row rounded-2xl bg-white/5 border border-white/10 px-4 py-3 text-sm text-ivory/95 leading-snug">
+            <span class="excuse-text">Kristalize balın moleküler yapısı çok sürükleyiciydi...</span>
+            <div class="strike-line"></div>
+            <span class="stamp-badge">✗ GEÇERSİZ</span>
+          </div>
+
+          <div id="excuse2" class="excuse-row rounded-2xl bg-white/5 border border-white/10 px-4 py-3 text-sm text-ivory/95 leading-snug">
+            <span class="excuse-text">Aslında zihnimde 00:00'da kutladım ama sesli söylemeyi unutmuşum...</span>
+            <div class="strike-line"></div>
+            <span class="stamp-badge">✗ YALAN</span>
+          </div>
+        </div>
+
+        <!-- Revealed Truth Box -->
+        <div
+          id="gercekFinalBox"
+          class="hidden absolute inset-0 rounded-3xl p-6 flex flex-col items-center justify-center text-center bg-gradient-to-br from-[#2d1226]/95 via-[#220d1d]/95 to-[#160813]/95 border border-honeygold/55"
+        >
+          <div class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-roseglow/20 border border-honeygold/50 text-honeygold text-xs font-bold tracking-[0.2em] uppercase mb-3.5 shadow">
+            <span>GERÇEK</span>
+            <span>💛</span>
+          </div>
+          <p id="gercekMessage" class="font-display italic text-base sm:text-lg leading-relaxed text-ivory opacity-0 transition-opacity duration-700">
+            “Hiç bahanem yok. 18'imizi unutup seni üzdüğüm için gerçekten çok özür dilerim. Haklısın, trip atmakta sonuna kadar özgürsün...”
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Top-Right Peeking "GERÇEK 💛" Card -->
+  <div id="gercekCard" class="p-3.5 text-center">
+    <div class="text-xs font-bold tracking-[0.16em] uppercase text-honeygold flex items-center justify-center gap-1">
+      <span>GERÇEK</span>
+      <span>💛</span>
+    </div>
+    <div class="mt-1.5 h-1 w-10 mx-auto rounded-full bg-gradient-to-r from-transparent via-rosegold to-transparent opacity-80"></div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- DREAMY CLOUD WIPE TRANSITION                                          -->
+  <!-- ===================================================================== -->
+  <div id="cloudWipe">
+    <div class="cloud-bg"></div>
+    <svg class="cloud-bank cloud-left" viewBox="0 0 600 320" fill="none">
+      <path d="M40 260C10 260 0 220 25 190C15 140 65 100 120 115C150 60 235 45 290 85C340 50 430 70 455 130C515 125 565 170 555 225C580 260 545 295 495 295H85C55 295 40 280 40 260Z" fill="url(#cGradL)"/>
+      <defs>
+        <linearGradient id="cGradL" x1="300" y1="50" x2="300" y2="300" gradientUnits="userSpaceOnUse">
+          <stop stop-color="#ffe6ef" stop-opacity="0.94"/>
+          <stop offset="0.55" stop-color="#e89cb8" stop-opacity="0.86"/>
+          <stop offset="1" stop-color="#4d1e3a" stop-opacity="0.94"/>
+        </linearGradient>
+      </defs>
+    </svg>
+    <svg class="cloud-bank cloud-right" viewBox="0 0 600 320" fill="none">
+      <path d="M55 255C20 245 15 195 55 168C65 110 135 80 195 105C240 50 340 48 390 100C450 85 520 120 530 180C575 195 585 255 540 285H95C70 285 55 270 55 255Z" fill="url(#cGradR)"/>
+      <defs>
+        <linearGradient id="cGradR" x1="300" y1="45" x2="300" y2="295" gradientUnits="userSpaceOnUse">
+          <stop stop-color="#fff4f7" stop-opacity="0.94"/>
+          <stop offset="0.55" stop-color="#f2a6c0" stop-opacity="0.86"/>
+          <stop offset="1" stop-color="#3d162e" stop-opacity="0.94"/>
+        </linearGradient>
+      </defs>
+    </svg>
+    <svg class="cloud-bank cloud-bottom" viewBox="0 0 1000 300" fill="none">
+      <path d="M-20 300V210C45 155 155 150 225 188C295 120 430 115 510 175C595 110 735 115 815 178C885 140 965 155 1020 205V300H-20Z" fill="url(#cGradB)"/>
+      <defs>
+        <linearGradient id="cGradB" x1="500" y1="110" x2="500" y2="300" gradientUnits="userSpaceOnUse">
+          <stop stop-color="#fff4f7" stop-opacity="0.96"/>
+          <stop offset="0.55" stop-color="#e59bb5" stop-opacity="0.92"/>
+          <stop offset="1" stop-color="#2b0f21" stop-opacity="0.98"/>
+        </linearGradient>
+      </defs>
+    </svg>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- SCENE 3: DUVARDAN DUVARA TEL ALİ SAVURMA OYUNU                        -->
+  <!-- ===================================================================== -->
+  <section id="scene3" class="scene-layer">
+    <div class="w-full max-w-md md:max-w-xl mx-auto flex flex-col items-center gap-2">
+      <!-- Header -->
+      <div class="text-center space-y-0.5">
+        <h2 class="font-display italic font-bold text-2xl sm:text-3xl text-ivory drop-shadow">
+          Şimdi Hırsını Çıkar!
+        </h2>
+        <p class="text-xs sm:text-sm text-rosegold/95">
+          Beni parmağınla tut, duvardan duvara savur! 💥
+        </p>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="w-full max-w-xs md:max-w-sm space-y-1">
+        <div class="flex items-center justify-between text-xs font-semibold text-honeygold">
+          <span>Trip Boşaltma Barı</span>
+          <span id="hitCounterText">0 / 7 Savurma</span>
+        </div>
+        <div class="w-full h-2.5 rounded-full bg-white/10 border border-rosegold/25 overflow-hidden">
+          <div
+            id="hitProgressBar"
+            class="h-full rounded-full bg-gradient-to-r from-roseglow via-blush to-honeygold transition-all duration-300"
+            style="width: 0%;"
+          ></div>
+        </div>
+      </div>
+
+      <!-- Okunabilir düşünce balonu şeridi (arenanın üstünde) -->
+      <div id="thoughtStrip">
+        <div id="thoughtBubble"><span id="tbGhost"></span><span id="tbLive"></span></div>
+        <div id="td1" class="thought-dot"></div>
+        <div id="td2" class="thought-dot"></div>
+        <div id="td3" class="thought-dot"></div>
+      </div>
+
+      <!-- Physics Arena -->
+      <div id="arenaBox">
+        <div id="wallTop" class="wall-glow top"></div>
+        <div id="wallBottom" class="wall-glow bottom"></div>
+        <div id="wallLeft" class="wall-glow left"></div>
+        <div id="wallRight" class="wall-glow right"></div>
+        <canvas id="arenaCanvas" class="w-full h-full block"></canvas>
+        <div id="arenaFx"></div>
+        <div id="arenaStatus">✋ Beni tut, duvara savur!</div>
+      </div>
+
+      <!-- Subtle Skip Link -->
+      <button
+        id="skipToLetterBtn"
+        type="button"
+        class="text-xs text-ivory/50 hover:text-rosegold transition-colors pt-0.5"
+      >
+        Mektuba Geç →
+      </button>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- SCENE 4: YAVAŞ ÇEKİM ETKİLEŞİMLİ MEKTUP                               -->
+  <!-- ===================================================================== -->
+  <section id="scene4" class="scene-layer">
+    <div class="w-full max-w-xl mx-auto flex flex-col items-center">
+
+      <!-- Card Wrapper with Perched Tel Ali -->
+      <div id="letterCardWrap">
+        <!-- Tel Ali Reaction Bubble -->
+        <div id="s4ReactionBubble"></div>
+
+        <!-- Perched Tel Ali SVG -->
+        <div id="s4TelAli" class="s4-ali-sitting">
+          <svg class="s4-inner" width="86" height="102" viewBox="0 0 96 118" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <g id="s4AliHeart" opacity="0">
+              <path d="M48 6C45.5 2 40 3.2 40 7.2C40 11 48 15.5 48 15.5C48 15.5 56 11 56 7.2C56 3.2 50.5 2 48 6Z" fill="#ff4d7d"/>
+            </g>
+            <g id="s4AliSweat" opacity="0">
+              <circle cx="26" cy="28" r="2.6" fill="#90e0ef"/>
+              <circle cx="21" cy="36" r="2" fill="#90e0ef"/>
+            </g>
+            <g stroke="#fff4f7" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="48" cy="34" r="11.5" fill="rgba(38, 16, 32, 0.92)" />
+              <path d="M42 23.5C43 19.5 47 19 48 22.5C49.5 18.5 54 19.5 53.5 23.8" stroke-width="2.4" fill="none"/>
+              <!-- Warm smile (default) -->
+              <g id="s4FaceHappy" stroke-width="1.9">
+                <path d="M43 33Q45 30.8 47 33" fill="none"/>
+                <path d="M50 33Q52 30.8 54 33" fill="none"/>
+                <path d="M44.5 37.5Q48.5 41.5 52.5 37.5" fill="none" stroke="#ff7597"/>
+              </g>
+              <!-- Shocked/tripli face -->
+              <g id="s4FaceShock" stroke-width="1.9" opacity="0">
+                <circle cx="44.5" cy="32.5" r="1.6" fill="#fff4f7" stroke="none"/>
+                <circle cx="52" cy="32.5" r="1.6" fill="#fff4f7" stroke="none"/>
+                <ellipse cx="48.5" cy="39" rx="2.6" ry="2" fill="none"/>
+              </g>
+              <line x1="48" y1="46" x2="48" y2="73" />
+              <path d="M48 53L36 64L38 74" fill="none"/>
+              <path d="M48 53L60 64L58 74" fill="none"/>
+              <path class="s4-leg-l" d="M48 73L58 79L55 98" fill="none"/>
+              <path class="s4-leg-r" d="M48 73L62 77L65 96" fill="none"/>
+            </g>
+          </svg>
+        </div>
+
+        <!-- Main Glassmorphic Letter Card -->
+        <div class="rose-glass rounded-3xl p-5 sm:p-7">
+          <div class="flex items-center justify-between pb-3 mb-3 border-b border-rosegold/20">
+            <span class="font-display italic text-lg sm:text-xl text-honeygold">18'imiz Kutlu Olsun ✨</span>
+            <span class="text-xs text-rosegold/80">Mahmut'tan</span>
+          </div>
+
+          <!-- Typewriter Paragraph Area -->
+          <div id="letterScroll" class="pr-1">
+            <p id="letterText" class="text-sm sm:text-[15.5px] leading-relaxed text-ivory/95 font-normal"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Seçenek alanı: sabit yükseklik, kart yerinden oynamaz -->
+      <div id="choiceSlot">
+        <div id="choicePanel" class="w-full space-y-2 hidden">
+          <p class="text-[11px] uppercase tracking-[0.18em] text-honeygold/90 text-center font-semibold">
+            Sıra Sende — Hangisini Seçiyorsun? ✨
+          </p>
+          <div id="choiceButtons" class="space-y-2"></div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- FİNAL: TEL ALİ EKRANA DOĞRU BÜYÜR VE ÖPER                             -->
+  <!-- ===================================================================== -->
+  <div id="kissStage">
+    <div id="kissDim"></div>
+
+    <div id="kissAliWrap">
+      <svg id="kissAliSvg" viewBox="0 0 200 230" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="kFadeGrad" gradientUnits="userSpaceOnUse" x1="0" y1="160" x2="0" y2="226">
+            <stop offset="0" stop-color="#fff" />
+            <stop offset="1" stop-color="#000" />
+          </linearGradient>
+          <mask id="kBodyMask" maskUnits="userSpaceOnUse" x="-40" y="-40" width="280" height="300">
+            <rect x="-40" y="-40" width="280" height="300" fill="url(#kFadeGrad)" />
+          </mask>
+        </defs>
+
+        <!-- Omuzlar (alta doğru solar) -->
+        <g mask="url(#kBodyMask)" stroke="#fff4f7" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M28 236C34 192 62 170 100 168C138 170 166 192 172 236Z" fill="rgba(38,16,32,0.96)" />
+          <path d="M88 150V170M112 150V170" fill="none" />
+        </g>
+
+        <!-- Cama dayanan eller -->
+        <g id="kHands" opacity="0" stroke="#fff4f7" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M60 204Q46 196 46 182" fill="none" />
+          <path d="M140 204Q154 196 154 182" fill="none" />
+          <circle cx="44" cy="168" r="16" fill="rgba(38,16,32,0.97)" />
+          <circle cx="156" cy="168" r="16" fill="rgba(38,16,32,0.97)" />
+          <path d="M34 160Q36 150 41 154M44 156Q47 145 52 150" fill="none" stroke-width="3" />
+          <path d="M166 160Q164 150 159 154M156 156Q153 145 148 150" fill="none" stroke-width="3" />
+        </g>
+
+        <!-- Kafa -->
+        <g stroke="#fff4f7" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="100" cy="92" r="62" fill="rgba(38,16,32,0.96)" />
+          <path d="M67.7 38.4C73.1 16.9 94.6 14.2 100 33C108.1 11.4 132.3 16.8 129.6 39.7" stroke-width="3.6" />
+
+          <!-- Yanaklar -->
+          <g id="kBlush" opacity="0" stroke="none">
+            <ellipse cx="60" cy="108" rx="15" ry="9" fill="#ff4d7d" opacity="0.55" />
+            <ellipse cx="140" cy="108" rx="15" ry="9" fill="#ff4d7d" opacity="0.55" />
+          </g>
+
+          <!-- Gözler -->
+          <g id="kEyesOpen">
+            <circle cx="78" cy="88" r="5.4" fill="#fff4f7" stroke="none" />
+            <circle cx="122" cy="88" r="5.4" fill="#fff4f7" stroke="none" />
+            <path d="M64 70Q78 63 92 70" stroke-width="3" fill="none" />
+            <path d="M108 70Q122 63 136 70" stroke-width="3" fill="none" />
+          </g>
+          <g id="kEyesClosed" opacity="0">
+            <path d="M64 92Q78 78 92 92" stroke-width="4" fill="none" />
+            <path d="M108 92Q122 78 136 92" stroke-width="4" fill="none" />
+          </g>
+          <g id="kEyesWink" opacity="0">
+            <circle cx="78" cy="88" r="5.4" fill="#fff4f7" stroke="none" />
+            <path d="M64 70Q78 63 92 70" stroke-width="3" fill="none" />
+            <path d="M108 92Q122 78 136 92" stroke-width="4" fill="none" />
+          </g>
+
+          <!-- Ağız -->
+          <g id="kMouthSmile" stroke="#ff7597" stroke-width="4.4">
+            <path d="M80 118Q100 140 120 118" fill="none" />
+          </g>
+          <g id="kMouthBig" opacity="0">
+            <path d="M76 114Q100 152 124 114Z" fill="rgba(255,77,125,0.28)" stroke="#ff7597" stroke-width="4.4" />
+          </g>
+          <g id="kMouthPucker" opacity="0">
+            <path d="M88 124C88 112 112 112 112 124C112 136 88 136 88 124Z" fill="#ff4d7d" stroke="#ffb3c8" stroke-width="3" />
+            <path d="M90.5 124H109.5" stroke="#9c1240" stroke-width="2.6" fill="none" />
+          </g>
+        </g>
+      </svg>
+    </div>
+
+    <div id="kissRipple1" class="kiss-ripple"></div>
+    <div id="kissRipple2" class="kiss-ripple"></div>
+    <div id="kissFlash"></div>
+
+    <!-- Final ekranı: öpücük izi + başlık + butonlar -->
+    <div id="kissEnd">
+      <svg id="kissMark" viewBox="0 0 120 70" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="kmGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#ff6b96" />
+            <stop offset="1" stop-color="#d4175a" />
+          </linearGradient>
+        </defs>
+        <path d="M6 37C20 30 36 20 47 13C53 9 57 15 60 21C63 15 67 9 73 13C84 20 100 30 114 37C98 41 80 42 60 42C40 42 22 41 6 37Z" fill="url(#kmGrad)" />
+        <path d="M6 37C22 41 40 42 60 42C80 42 98 41 114 37C106 54 86 64 60 64C34 64 14 54 6 37Z" fill="url(#kmGrad)" />
+        <path d="M10 37C30 40.5 90 40.5 110 37" stroke="#8a0f3c" stroke-width="1.6" stroke-linecap="round" opacity="0.7" />
+        <path d="M30 48C42 56 78 56 90 48" stroke="#ffd0de" stroke-width="2.2" stroke-linecap="round" opacity="0.5" />
+        <path d="M44 24C51 19 56 21 59 26" stroke="#ffd0de" stroke-width="2" stroke-linecap="round" opacity="0.5" />
+        <g stroke="#a3174a" stroke-width="1" opacity="0.32" stroke-linecap="round">
+          <path d="M22 36L24 41M32 35L34 41M42 34L43 41M78 34L77 41M88 35L86 41M98 36L96 41" />
+          <path d="M26 46L29 52M38 49L40 57M50 51L51 59M70 51L69 59M82 49L80 57M94 46L91 52" />
+        </g>
+      </svg>
+
+      <h1 id="kissTitle" class="font-display italic font-bold finale-title-glow leading-tight mt-3" style="font-size: clamp(1.7rem, 7vw, 2.8rem);">
+        18'imiz Kutlu Olsun
+      </h1>
+      <p id="kissSub" class="font-hand text-honeygold mt-1" style="font-size: clamp(1.25rem, 5vw, 1.7rem);">
+        Mahmut'tan öpücükle 💋
+      </p>
+      <div id="moodBadge" class="inline-flex items-center gap-2 px-4 py-1.5 mt-3 rounded-full bg-roseglow/20 border border-honeygold/50 text-honeygold text-xs sm:text-sm font-semibold shadow"></div>
+      <div id="kissActions" class="flex flex-wrap items-center justify-center gap-2.5 w-full mt-4">
+        <button
+          id="whatsappBtn"
+          type="button"
+          class="px-5 py-3 rounded-full bg-gradient-to-r from-roseglow to-blush text-ivory font-semibold text-xs sm:text-sm shadow-lg hover:brightness-110 active:scale-95 transition-all"
+        >
+          Oluşan Mektubu WhatsApp'tan Gönder 💌
+        </button>
+        <button
+          id="replayAllBtn"
+          type="button"
+          class="glass-pill px-4 py-3 rounded-full text-ivory/90 hover:text-honeygold text-xs sm:text-sm font-medium active:scale-95 transition-all"
+        >
+          Baştan İzle ↻
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================================
+     * 1. GLOBAL RUN & TIMER MANAGER
+     * ========================================================================= */
+    let activeRunId = 0;
+    const timers = new Set();
+
+    function wait(ms, runId) {
+      return new Promise((resolve) => {
+        const id = setTimeout(() => {
+          timers.delete(id);
+          resolve(runId === activeRunId);
+        }, ms);
+        timers.add(id);
+      });
+    }
+
+    function clearAllTimers() {
+      timers.forEach((id) => clearTimeout(id));
+      timers.clear();
+    }
+
+    /* =========================================================================
+     * 2. BACKGROUND MUSIC ENGINE (Gigi Perez - Sailor Song + Seamless Fallback)
+     *    - Smooth 4.5s fade-in from 0 to 0.55, then constant & looping forever
+     * ========================================================================= */
+    const MusicEngine = (() => {
+      const audioEl = document.getElementById('bgMusic');
+      const muteBtn = document.getElementById('muteBtn');
+      const muteIcon = document.getElementById('muteIcon');
+      const mp3FileInput = document.getElementById('mp3FileInput');
+
+      const TARGET_VOL = 0.55;
+      const FADE_MS = 4500;
+
+      let isMuted = false;
+      let started = false;
+      let usingFallback = false;
+      let fadeRaf = null;
+      let webCtx = null;
+      let masterGain = null;
+      let chordTimer = null;
+
+      function startFallback() {
+        if (usingFallback && webCtx) return;
+        usingFallback = true;
+        try {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return;
+          webCtx = new AC();
+          if (webCtx.state === 'suspended') webCtx.resume();
+          masterGain = webCtx.createGain();
+          masterGain.gain.setValueAtTime(0.0001, webCtx.currentTime);
+          masterGain.connect(webCtx.destination);
+          if (!isMuted) {
+            masterGain.gain.linearRampToValueAtTime(TARGET_VOL * 0.28, webCtx.currentTime + FADE_MS / 1000);
+          }
+
+          const chords = [
+            [196.0, 246.94, 293.66, 369.99],
+            [164.81, 246.94, 293.66, 329.63],
+            [130.81, 196.0, 246.94, 329.63],
+            [146.83, 220.0, 246.94, 293.66],
+          ];
+          let idx = 0;
+          const playChord = () => {
+            if (!webCtx || !masterGain) return;
+            const now = webCtx.currentTime;
+            const notes = chords[idx % chords.length];
+            idx++;
+            notes.forEach((f, i) => {
+              const osc = webCtx.createOscillator();
+              const g = webCtx.createGain();
+              osc.type = i === 0 ? 'triangle' : 'sine';
+              osc.frequency.setValueAtTime(f, now + i * 0.14);
+              g.gain.setValueAtTime(0.0001, now + i * 0.14);
+              g.gain.linearRampToValueAtTime(0.16, now + i * 0.14 + 0.45);
+              g.gain.exponentialRampToValueAtTime(0.001, now + 3.8);
+              osc.connect(g);
+              g.connect(masterGain);
+              osc.start(now + i * 0.14);
+              osc.stop(now + 3.9);
+            });
+          };
+          playChord();
+          chordTimer = setInterval(playChord, 3400);
+        } catch (e) {}
+      }
+
+      function stopFallback() {
+        if (chordTimer) { clearInterval(chordTimer); chordTimer = null; }
+        if (webCtx) { try { webCtx.close(); } catch (e) {} webCtx = null; masterGain = null; }
+        usingFallback = false;
+      }
+
+      function rampAudio() {
+        if (fadeRaf) cancelAnimationFrame(fadeRaf);
+        const t0 = performance.now();
+        audioEl.volume = 0;
+        const step = (now) => {
+          const p = Math.min(1, (now - t0) / FADE_MS);
+          const eased = 1 - Math.pow(1 - p, 2);
+          audioEl.volume = isMuted ? 0 : eased * TARGET_VOL;
+          if (p < 1) fadeRaf = requestAnimationFrame(step);
+          else audioEl.volume = isMuted ? 0 : TARGET_VOL;
+        };
+        fadeRaf = requestAnimationFrame(step);
+      }
+
+      function start() {
+        if (started) return;
+        started = true;
+        audioEl.loop = true;
+        audioEl.volume = 0;
+        const p = audioEl.play();
+        if (p && typeof p.then === 'function') {
+          p.then(() => { usingFallback = false; rampAudio(); }).catch(() => startFallback());
+        } else {
+          startFallback();
+        }
+      }
+
+      audioEl.addEventListener('error', () => {
+        if (started && !usingFallback) startFallback();
+      });
+
+      mp3FileInput.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        stopFallback();
+        audioEl.src = URL.createObjectURL(file);
+        audioEl.loop = true;
+        audioEl.play().then(() => rampAudio()).catch(() => {});
+      });
+
+      muteBtn.addEventListener('click', () => {
+        isMuted = !isMuted;
+        muteIcon.textContent = isMuted ? '🔇' : '🔊';
+        if (usingFallback && masterGain && webCtx) {
+          masterGain.gain.cancelScheduledValues(webCtx.currentTime);
+          masterGain.gain.setTargetAtTime(isMuted ? 0 : TARGET_VOL * 0.28, webCtx.currentTime, 0.12);
+        } else {
+          audioEl.volume = isMuted ? 0 : TARGET_VOL;
+        }
+      });
+
+      return { start, isMuted: () => isMuted };
+    })();
+
+    /* =========================================================================
+     * 3. AMBIENT VELVET ROSE BOKEH, SPARKLES, FLOATING HEARTS & FX CANVAS
+     * ========================================================================= */
+    const ambientCanvas = document.getElementById('ambientCanvas');
+    const ambientCtx = ambientCanvas.getContext('2d');
+    const fxCanvas = document.getElementById('fxCanvas');
+    const fxCtx = fxCanvas.getContext('2d');
+
+    let slowMoFactor = 1;
+    let orbs = [];
+    let sparkles = [];
+    let floatHearts = [];
+    let fxParticles = [];
+
+    function resizeCanvases() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      ambientCanvas.width = w * dpr;
+      ambientCanvas.height = h * dpr;
+      ambientCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      fxCanvas.width = w * dpr;
+      fxCanvas.height = h * dpr;
+      fxCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function initAmbient() {
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      const orbColors = ['rgba(255, 77, 125, 0.085)', 'rgba(255, 117, 151, 0.075)', 'rgba(246, 201, 120, 0.07)'];
+      orbs = Array.from({ length: 16 }, () => ({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        r: 22 + Math.random() * 54,
+        vx: (Math.random() - 0.5) * 0.28,
+        vy: -0.1 - Math.random() * 0.24,
+        color: orbColors[Math.floor(Math.random() * orbColors.length)],
+      }));
+
+      sparkles = Array.from({ length: 55 }, () => ({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        r: 0.7 + Math.random() * 1.5,
+        phase: Math.random() * Math.PI * 2,
+        speed: 0.018 + Math.random() * 0.025,
+      }));
+
+      floatHearts = Array.from({ length: 10 }, () => ({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        size: 4 + Math.random() * 5,
+        vy: -0.18 - Math.random() * 0.22,
+        drift: Math.random() * Math.PI * 2,
+        alpha: 0.08 + Math.random() * 0.12,
+      }));
+    }
+
+    function spawnBurst(x, y, count = 20, palette = ['#ff4d7d', '#ff85a8', '#ffd166', '#fff4f7'], withHearts = true) {
+      for (let i = 0; i < count; i++) {
+        const ang = Math.random() * Math.PI * 2;
+        const spd = 1.5 + Math.random() * 4.5;
+        fxParticles.push({
+          x,
+          y,
+          vx: Math.cos(ang) * spd,
+          vy: Math.sin(ang) * spd - 1.3,
+          size: 2.8 + Math.random() * 4.6,
+          color: palette[Math.floor(Math.random() * palette.length)],
+          alpha: 1,
+          decay: 0.013 + Math.random() * 0.014,
+          isHeart: withHearts && Math.random() > 0.5,
+        });
+      }
+    }
+
+    function drawHeart(ctx, s) {
+      ctx.beginPath();
+      ctx.moveTo(0, s * 0.35);
+      ctx.bezierCurveTo(-s, -s * 0.35, -s * 1.3, s * 0.7, 0, s * 1.5);
+      ctx.bezierCurveTo(s * 1.3, s * 0.7, s, -s * 0.35, 0, s * 0.35);
+      ctx.fill();
+    }
+
+    function renderAmbientAndFx() {
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+
+      ambientCtx.clearRect(0, 0, w, h);
+
+      // Drifting rose & champagne bokeh orbs
+      for (const o of orbs) {
+        o.x += o.vx * slowMoFactor;
+        o.y += o.vy * slowMoFactor;
+        if (o.y < -80) { o.y = h + 80; o.x = Math.random() * w; }
+        if (o.x < -80) o.x = w + 80;
+        if (o.x > w + 80) o.x = -80;
+        ambientCtx.fillStyle = o.color;
+        ambientCtx.beginPath();
+        ambientCtx.arc(o.x, o.y, o.r, 0, Math.PI * 2);
+        ambientCtx.fill();
+      }
+
+      // Micro-sparkles
+      for (const s of sparkles) {
+        s.phase += s.speed * slowMoFactor;
+        const a = 0.2 + 0.65 * (0.5 + 0.5 * Math.sin(s.phase));
+        ambientCtx.fillStyle = `rgba(255, 244, 247, ${a.toFixed(2)})`;
+        ambientCtx.beginPath();
+        ambientCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ambientCtx.fill();
+      }
+
+      // Subtle floating hearts
+      for (const fh of floatHearts) {
+        fh.y += fh.vy * slowMoFactor;
+        fh.drift += 0.015 * slowMoFactor;
+        const x = fh.x + Math.sin(fh.drift) * 14;
+        if (fh.y < -20) { fh.y = h + 20; fh.x = Math.random() * w; }
+        ambientCtx.save();
+        ambientCtx.translate(x, fh.y);
+        ambientCtx.fillStyle = `rgba(255, 117, 151, ${fh.alpha})`;
+        drawHeart(ambientCtx, fh.size);
+        ambientCtx.restore();
+      }
+
+      // FX particles
+      fxCtx.clearRect(0, 0, w, h);
+      for (let i = fxParticles.length - 1; i >= 0; i--) {
+        const p = fxParticles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.045;
+        p.alpha -= p.decay;
+        if (p.alpha <= 0) { fxParticles.splice(i, 1); continue; }
+        fxCtx.save();
+        fxCtx.globalAlpha = p.alpha;
+        fxCtx.translate(p.x, p.y);
+        fxCtx.fillStyle = p.color;
+        if (p.isHeart) drawHeart(fxCtx, p.size);
+        else { fxCtx.beginPath(); fxCtx.arc(0, 0, p.size * 0.65, 0, Math.PI * 2); fxCtx.fill(); }
+        fxCtx.restore();
+      }
+
+      requestAnimationFrame(renderAmbientAndFx);
+    }
+
+    /* =========================================================================
+     * 4. SCENE 1: 100% VISIBLE KINETIC TYPEWRITER INTRO
+     * ========================================================================= */
+    const scene1 = document.getElementById('scene1');
+    const s1Line1 = document.getElementById('s1Line1');
+    const s1Line2 = document.getElementById('s1Line2');
+    const s1Line3 = document.getElementById('s1Line3');
+    const s1Line4 = document.getElementById('s1Line4');
+    const honeyBadge = document.getElementById('honeyBadge');
+    const s1Underline = document.getElementById('s1Underline');
+
+    async function typeVisibleLine(el, text, charDelay, runId, onStart = null) {
+      el.innerHTML = '';
+      const cursor = document.createElement('span');
+      cursor.className = 'tw-cursor';
+      el.appendChild(cursor);
+      if (onStart) onStart();
+
+      for (let i = 0; i < text.length; i++) {
+        if (runId !== activeRunId) return false;
+        const span = document.createElement('span');
+        span.className = 'tw-letter';
+        span.textContent = text[i];
+        el.insertBefore(span, cursor);
+
+        let delay = charDelay + Math.random() * 14;
+        if (text[i] === '.') delay = 200;
+        if (!(await wait(delay, runId))) return false;
+      }
+      cursor.remove();
+      return true;
+    }
+
+    async function playScene1(runId) {
+      slowMoFactor = 1;
+      s1Line1.innerHTML = '';
+      s1Line2.innerHTML = '';
+      s1Line3.innerHTML = '';
+      s1Line4.innerHTML = '';
+      honeyBadge.classList.remove('show');
+      s1Underline.classList.remove('sweep');
+      scene1.classList.remove('exit-fade');
+      scene1.classList.add('active');
+
+      if (!(await wait(500, runId))) return;
+
+      if (!(await typeVisibleLine(s1Line1, "Ayın 18'ini kutlamak yerine unutup", 48, runId))) return;
+      if (!(await wait(360, runId))) return;
+
+      if (!(await typeVisibleLine(s1Line2, "Kristalize bal videosu izleyen", 50, runId, () => {
+        honeyBadge.classList.add('show');
+        const r = honeyBadge.getBoundingClientRect();
+        spawnBurst(r.left + r.width / 2, r.top + r.height / 2, 18, ['#ffd166', '#f6c978', '#ff85a8'], false);
+      }))) return;
+      if (!(await wait(340, runId))) return;
+
+      if (!(await typeVisibleLine(s1Line3, "Mahmut'un kendini affettirme çabaları...", 46, runId))) return;
+      if (!(await wait(480, runId))) return;
+
+      if (!(await typeVisibleLine(s1Line4, "Oynat Bakalım Huysuz Sevgilim", 54, runId))) return;
+      s1Underline.classList.add('sweep');
+      const r4 = s1Line4.getBoundingClientRect();
+      spawnBurst(r4.left + r4.width * 0.25, r4.top + r4.height / 2, 16, ['#ff4d7d', '#ffd166', '#fff4f7'], true);
+      spawnBurst(r4.left + r4.width * 0.75, r4.top + r4.height / 2, 16, ['#ff4d7d', '#ffd166', '#fff4f7'], true);
+
+      if (!(await wait(2200, runId))) return;
+
+      scene1.classList.add('exit-fade');
+      if (!(await wait(800, runId))) return;
+      scene1.classList.remove('active', 'exit-fade');
+
+      playScene2(runId);
+    }
+
+    /* =========================================================================
+     * 5. ORTAK YARDIMCILAR
+     * ========================================================================= */
+    const $ = (id) => document.getElementById(id);
+    const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+    const lerp = (a, b, t) => a + (b - a) * t;
+    const easeInOut = (t) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
+    const easeOut = (t) => 1 - Math.pow(1 - t, 3);
+    const easeIn = (t) => t * t;
+
+    // Ayak altı toz bulutu
+    function spawnDust(x, y, dir = -1, n = 2) {
+      for (let i = 0; i < n; i++) {
+        fxParticles.push({
+          x: x + (Math.random() - 0.5) * 8,
+          y: y + (Math.random() - 0.5) * 3,
+          vx: dir * (0.5 + Math.random() * 1.1),
+          vy: -0.35 - Math.random() * 0.55,
+          size: 2.2 + Math.random() * 2.6,
+          color: 'rgba(255, 226, 236, 0.9)',
+          alpha: 0.75,
+          decay: 0.028 + Math.random() * 0.012,
+          isHeart: false,
+        });
+      }
+    }
+
+    // Öpücük "şapırtısı" (sessize alınmışsa çalmaz)
+    let smoochCtx = null;
+    function playSmooch(vol = 1) {
+      try {
+        if (MusicEngine.isMuted()) return;
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        smoochCtx = smoochCtx || new AC();
+        if (smoochCtx.state === 'suspended') smoochCtx.resume();
+        const t = smoochCtx.currentTime;
+        const o = smoochCtx.createOscillator();
+        const g = smoochCtx.createGain();
+        o.type = 'sine';
+        o.frequency.setValueAtTime(820, t);
+        o.frequency.exponentialRampToValueAtTime(190, t + 0.11);
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.exponentialRampToValueAtTime(0.5 * vol, t + 0.012);
+        g.gain.exponentialRampToValueAtTime(0.001, t + 0.17);
+        o.connect(g); g.connect(smoochCtx.destination);
+        o.start(t); o.stop(t + 0.19);
+
+        const len = Math.floor(smoochCtx.sampleRate * 0.05);
+        const buf = smoochCtx.createBuffer(1, len, smoochCtx.sampleRate);
+        const d = buf.getChannelData(0);
+        for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3);
+        const n = smoochCtx.createBufferSource();
+        n.buffer = buf;
+        const bp = smoochCtx.createBiquadFilter();
+        bp.type = 'bandpass'; bp.frequency.value = 2200; bp.Q.value = 1.2;
+        const ng = smoochCtx.createGain();
+        ng.gain.value = 0.45 * vol;
+        n.connect(bp); bp.connect(ng); ng.connect(smoochCtx.destination);
+        n.start(t);
+      } catch (e) {}
+    }
+
+    /* =========================================================================
+     * 6. SCENE 2: TEL ALİ, BAHANE KUTUSU, KOVBOY İPİ ve BULUT GEÇİŞİ
+     * ========================================================================= */
+    const scene2 = $('scene2');
+    const scene2Stage = $('scene2Stage');
+    const s2Floor = $('s2Floor');
+    const s2Bubble = $('s2Bubble');
+    const excuseBox = $('excuseBox');
+    const excuseHeader = $('excuseHeader');
+    const excusesList = $('excusesList');
+    const gercekCard = $('gercekCard');
+    const gercekFinalBox = $('gercekFinalBox');
+    const gercekMessage = $('gercekMessage');
+
+    const telAliWrap = $('telAliWrap');
+    const aliSweat = $('aliSweat');
+    const cowboyHat = $('cowboyHat');
+    const spinLassoGroup = $('spinLassoGroup');
+    const aliHeart = $('aliHeart');
+    const aliHandAnchor = $('aliHandAnchor');
+
+    const activeLassoGroup = $('activeLassoGroup');
+    const lassoRope = $('lassoRope');
+    const lassoRopeCore = $('lassoRopeCore');
+    const lassoNoose = $('lassoNoose');
+    const cloudWipe = $('cloudWipe');
+
+    function setAliFace(mode) {
+      ['faceEffort', 'faceCheeky', 'faceSheepish', 'faceWarm'].forEach((id) => {
+        $(id).setAttribute('opacity', id === mode ? '1' : '0');
+      });
+    }
+
+    // push: kutuyu itiyor | idle: soluklanıyor | jump: havada | sit: kutunun kenarında
+    // lasso: ayakta, ip çeviriyor | stand: ayakta, kolları aşağıda
+    function setAliPose(pose) {
+      telAliWrap.classList.remove('ali-pushing', 'ali-sitting', 'ali-shake-head');
+      aliSweat.classList.remove('sweat-active');
+      const op = (id, on) => $(id).setAttribute('opacity', on ? '1' : '0');
+      op('armsPush', pose === 'push');
+      op('armsSit', pose === 'sit' || pose === 'idle' || pose === 'stand');
+      op('armsLasso', pose === 'lasso');
+      op('armsJump', pose === 'jump');
+      op('legsStand', pose === 'push' || pose === 'idle' || pose === 'lasso' || pose === 'stand');
+      op('legsSit', pose === 'sit' || pose === 'jump');
+      op('aliShadow', pose === 'push' || pose === 'idle' || pose === 'lasso' || pose === 'stand');
+      if (pose === 'push') {
+        telAliWrap.classList.add('ali-pushing');
+        aliSweat.classList.add('sweat-active');
+      } else if (pose === 'idle') {
+        aliSweat.classList.add('sweat-active');
+      } else if (pose === 'sit') {
+        telAliWrap.classList.add('ali-sitting');
+      }
+    }
+
+    // Ali'nin sahne içindeki konumu (stage koordinatı)
+    function aliPos() {
+      return { x: parseFloat(telAliWrap.style.left) || 0, y: parseFloat(telAliWrap.style.top) || 0 };
+    }
+
+    // Balon: Ali'nin başının üstünde, ekran dışına taşmaz, kuyruğu Ali'ye bakar
+    function positionS2Bubble() {
+      const st = scene2Stage.getBoundingClientRect();
+      const p = aliPos();
+      const hx = p.x + 48;
+      const hy = p.y + 18;
+      const bw = s2Bubble.offsetWidth;
+      const bh = s2Bubble.offsetHeight;
+      const minX = 8 - st.left;
+      const maxX = window.innerWidth - 8 - st.left - bw;
+      const bx = clamp(hx - bw / 2, minX, Math.max(minX, maxX));
+      s2Bubble.style.left = `${bx}px`;
+      // Ekranın üstüne (ses düğmelerinin altına) taşmasın
+      s2Bubble.style.top = `${Math.max(hy - bh - 16, 62 - st.top)}px`;
+      s2Bubble.style.setProperty('--tail', `${clamp(hx - bx, 18, bw - 18)}px`);
+    }
+    function showS2(text) {
+      s2Bubble.classList.remove('show');
+      s2Bubble.textContent = text;
+      positionS2Bubble();
+      void s2Bubble.offsetWidth;
+      s2Bubble.classList.add('show');
+    }
+    function hideS2() { s2Bubble.classList.remove('show'); }
+
+    function resetScene2() {
+      excuseBox.style.transition = 'none';
+      excuseBox.style.transform = 'translateX(-130vw)';
+      excuseHeader.style.opacity = '1';
+      excusesList.style.opacity = '1';
+      for (let i = 0; i < 3; i++) {
+        $(`excuse${i}`).classList.remove('visible', 'busted', 'shake');
+      }
+      gercekFinalBox.classList.add('hidden');
+      gercekMessage.style.opacity = '0';
+      gercekCard.style.transition = 'none';
+      gercekCard.classList.remove('peek');
+      gercekCard.style.left = '';
+      gercekCard.style.top = '66px';
+      gercekCard.style.right = '16px';
+      gercekCard.style.transform = '';
+      gercekCard.style.opacity = '';
+      cowboyHat.classList.remove('worn');
+      spinLassoGroup.classList.remove('spinning');
+      aliHeart.classList.remove('show');
+      activeLassoGroup.setAttribute('opacity', '0');
+      cloudWipe.classList.remove('closing', 'parting');
+      s2Floor.classList.remove('on');
+      hideS2();
+      telAliWrap.style.transition = 'none';
+      telAliWrap.style.transform = 'none';
+      setAliPose('push');
+      setAliFace('faceEffort');
+    }
+
+    function getHandPos() {
+      const r = aliHandAnchor.getBoundingClientRect();
+      return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+    }
+
+    function updateLasso(hx, hy, tx, ty, sag = 24, nooseScale = 1) {
+      const mx = (hx + tx) / 2;
+      const my = (hy + ty) / 2 + sag;
+      const d = `M ${hx.toFixed(1)} ${hy.toFixed(1)} Q ${mx.toFixed(1)} ${my.toFixed(1)} ${tx.toFixed(1)} ${ty.toFixed(1)}`;
+      lassoRope.setAttribute('d', d);
+      lassoRopeCore.setAttribute('d', d);
+      lassoNoose.setAttribute('cx', tx.toFixed(1));
+      lassoNoose.setAttribute('cy', ty.toFixed(1));
+      lassoNoose.setAttribute('rx', (76 * nooseScale).toFixed(1));
+      lassoNoose.setAttribute('ry', (30 * nooseScale).toFixed(1));
+    }
+
+    // Ali'yi rAF ile bir noktadan diğerine taşır. arc>0 ise gerçek bir parabol çizer (zıplama).
+    function tweenAli(toX, toY, ms, runId, { arc = 0, ease = (t) => t, onFrame = null } = {}) {
+      const from = aliPos();
+      telAliWrap.style.transition = 'none';
+      return new Promise((resolve) => {
+        const t0 = performance.now();
+        const step = (now) => {
+          if (runId !== activeRunId) return resolve(false);
+          const p = Math.min(1, (now - t0) / ms);
+          const e = ease(p);
+          telAliWrap.style.left = `${lerp(from.x, toX, e)}px`;
+          telAliWrap.style.top = `${lerp(from.y, toY, arc ? p : e) - arc * 4 * p * (1 - p)}px`;
+          if (onFrame) onFrame(p);
+          if (p < 1) requestAnimationFrame(step);
+          else resolve(true);
+        };
+        requestAnimationFrame(step);
+      });
+    }
+
+    async function playScene2(runId) {
+      resetScene2();
+      scene2.classList.add('active');
+      if (!(await wait(160, runId))) return;
+
+      // Ölçüler (hepsi scene2Stage koordinatında)
+      const bl = excuseBox.offsetLeft;
+      const bt = excuseBox.offsetTop;
+      const bw = excuseBox.offsetWidth;
+      const bh = excuseBox.offsetHeight;
+      const floorY = bt + bh;                    // kutunun altı = zemin
+      const pushLeft = bl - 66;                  // kutunun solunda, elleri kutuya değer
+      const pushTop = floorY - 106;              // ayakları zeminde
+      const sitLeft = Math.round(bl + bw * 0.5 - 48);
+      const sitTop = bt - 76;                    // kalçası kutunun üst kenarında
+      const standTop = bt - 106;                 // ayakları kutunun üstünde
+      const startShift = -(window.innerWidth + 140);
+
+      s2Floor.style.top = `${floorY}px`;
+      telAliWrap.style.transition = 'none';
+      telAliWrap.style.left = `${pushLeft + startShift}px`;
+      telAliWrap.style.top = `${pushTop}px`;
+      excuseBox.style.transition = 'none';
+      excuseBox.style.transform = `translateX(${startShift}px)`;
+      void excuseBox.offsetWidth;
+      s2Floor.classList.add('on');
+      if (!(await wait(500, runId))) return;
+
+      // 1. Ali kutuyu zeminde iterek getirir (ayak izi tozu ile)
+      const pushDur = 1900;
+      const pushEase = 'cubic-bezier(0.22, 0.85, 0.32, 1)';
+      excuseBox.style.transition = `transform ${pushDur}ms ${pushEase}`;
+      telAliWrap.style.transition = `left ${pushDur}ms ${pushEase}`;
+      excuseBox.style.transform = 'translateX(0px)';
+      telAliWrap.style.left = `${pushLeft}px`;
+      (async () => {
+        const t0 = performance.now();
+        while (performance.now() - t0 < pushDur - 250) {
+          const r = telAliWrap.getBoundingClientRect();
+          spawnDust(r.left + r.width * 0.36, r.top + r.height * (106 / 118), -1, 2);
+          if (!(await wait(150, runId))) return;
+        }
+      })();
+      if (!(await wait(pushDur + 80, runId))) return;
+
+      // 2. Soluklanır
+      setAliPose('idle');
+      setAliFace('faceEffort');
+      showS2('Ufff... ağırmış! 😅');
+      if (!(await wait(1600, runId))) return;
+      hideS2();
+
+      // 3. Çömelir, gerinip kutunun üstüne bir parabolle zıplar, yumuşakça konar
+      setAliFace('faceCheeky');
+      telAliWrap.style.transition = 'transform 240ms ease-out';
+      telAliWrap.style.transform = 'scale(1.12, 0.78)';
+      if (!(await wait(270, runId))) return;
+
+      setAliPose('jump');
+      telAliWrap.style.transition = 'none';
+      telAliWrap.style.transform = 'scale(0.92, 1.14)';
+      let lastSpark = 0;
+      const jumped = await tweenAli(sitLeft, sitTop, 900, runId, {
+        arc: 170,
+        onFrame: (p) => {
+          if (p - lastSpark > 0.07) {
+            lastSpark = p;
+            const r = telAliWrap.getBoundingClientRect();
+            spawnBurst(r.left + r.width * 0.5, r.top + r.height * 0.85, 1, ['#ffd166', '#fff4f7'], false);
+          }
+          if (p > 0.72) telAliWrap.style.transform = 'scale(1, 1)';
+        },
+      });
+      if (!jumped) return;
+
+      setAliPose('sit');
+      telAliWrap.style.transition = 'transform 320ms cubic-bezier(0.34, 1.56, 0.64, 1)';
+      telAliWrap.style.transform = 'none';
+      excuseBox.animate(
+        [{ transform: 'translateY(0)' }, { transform: 'translateY(5px)' }, { transform: 'translateY(0)' }],
+        { duration: 300, easing: 'ease-out' }
+      );
+      {
+        const r = telAliWrap.getBoundingClientRect();
+        spawnBurst(r.left + r.width * 0.5, r.top + r.height * 0.7, 12, ['#ffd166', '#fff4f7', '#ff85a8'], false);
+      }
+      if (!(await wait(550, runId))) return;
+
+      // 4. Bahaneler sırayla çıkar...
+      for (let i = 0; i < 3; i++) {
+        $(`excuse${i}`).classList.add('visible');
+        if (!(await wait(1050, runId))) return;
+      }
+      if (!(await wait(450, runId))) return;
+
+      // ...ve tek tek çizilip damgalanır
+      setAliFace('faceSheepish');
+      for (let i = 0; i < 3; i++) {
+        $(`excuse${i}`).classList.add('busted', 'shake');
+        if (!(await wait(750, runId))) return;
+      }
+      showS2('Yakalandım... 🙈');
+      if (!(await wait(1500, runId))) return;
+      hideS2();
+
+      // 5. Ayağa kalkar, kovboy şapkasını takar, ip çevirir
+      setAliPose('lasso');
+      setAliFace('faceCheeky');
+      if (!(await tweenAli(sitLeft, standTop, 420, runId, { arc: 26, ease: easeOut }))) return;
+
+      telAliWrap.classList.add('ali-shake-head');
+      cowboyHat.classList.add('worn');
+      gercekCard.style.transition = 'opacity 0.5s ease, transform 0.6s cubic-bezier(0.22, 1.35, 0.36, 1)';
+      gercekCard.classList.add('peek');
+      showS2('Doğruyu ben çekip çıkarırım! 🤠');
+      if (!(await wait(1300, runId))) return;
+      telAliWrap.classList.remove('ali-shake-head');
+
+      spinLassoGroup.classList.add('spinning');
+      if (!(await wait(1250, runId))) return;
+      spinLassoGroup.classList.remove('spinning');
+      hideS2();
+
+      // 6. İp atılır, kart yakalanır
+      const hand = getHandPos();
+      const cardW = gercekCard.offsetWidth;
+      const cardH = gercekCard.offsetHeight;
+      const cardL = gercekCard.offsetLeft;
+      const cardT = gercekCard.offsetTop;
+      const tx = cardL + cardW / 2;
+      const ty = cardT + cardH / 2;
+      activeLassoGroup.setAttribute('opacity', '1');
+
+      const throwStart = performance.now();
+      await new Promise((res) => {
+        const anim = (now) => {
+          if (runId !== activeRunId) return res();
+          const t = Math.min(1, (now - throwStart) / 380);
+          const e = 1 - Math.pow(1 - t, 3);
+          updateLasso(hand.x, hand.y, hand.x + (tx - hand.x) * e, hand.y + (ty - hand.y) * e, 30 * (1 - e * 0.5), 0.35 + 0.65 * e);
+          if (t < 1) requestAnimationFrame(anim); else res();
+        };
+        requestAnimationFrame(anim);
+      });
+      if (runId !== activeRunId) return;
+
+      const boxRect = excuseBox.getBoundingClientRect();
+      const destX = boxRect.left + boxRect.width / 2;
+      const destY = boxRect.top + boxRect.height / 2;
+
+      gercekCard.style.transition = 'none';
+      gercekCard.style.right = 'auto';
+      gercekCard.style.left = `${cardL}px`;
+      gercekCard.style.top = `${cardT}px`;
+      gercekCard.style.transform = 'scale(1) rotate(3deg)';
+      telAliWrap.style.transition = 'transform 320ms ease';
+      telAliWrap.style.transform = 'rotate(-8deg)';
+      excuseHeader.style.opacity = '0';
+      excusesList.style.opacity = '0';
+
+      const pullStart = performance.now();
+      await new Promise((res) => {
+        const anim = (now) => {
+          if (runId !== activeRunId) return res();
+          const t = Math.min(1, (now - pullStart) / 950);
+          const e = easeInOut(t);
+          const cx = tx + (destX - tx) * e;
+          const cy = ty + (destY - ty) * e;
+          gercekCard.style.left = `${cx - cardW / 2}px`;
+          gercekCard.style.top = `${cy - cardH / 2}px`;
+          gercekCard.style.transform = `scale(${1 + e * 0.3}) rotate(${3 * (1 - e)}deg)`;
+          const ch = getHandPos();
+          updateLasso(ch.x, ch.y, cx, cy, 10 * (1 - e), 1 - e * 0.25);
+          if (t < 1) requestAnimationFrame(anim); else res();
+        };
+        requestAnimationFrame(anim);
+      });
+      if (runId !== activeRunId) return;
+
+      // 7. Gerçek ortaya çıkar
+      activeLassoGroup.setAttribute('opacity', '0');
+      gercekCard.style.opacity = '0';
+      setAliPose('stand');
+      telAliWrap.style.transition = 'transform 320ms ease';
+      telAliWrap.style.transform = 'rotate(0deg)';
+      setAliFace('faceWarm');
+      aliHeart.classList.add('show');
+
+      gercekFinalBox.classList.remove('hidden');
+      spawnBurst(destX, destY, 30, ['#ff4d7d', '#ffd166', '#ff85a8', '#fff4f7'], true);
+      if (!(await wait(120, runId))) return;
+      gercekMessage.style.opacity = '1';
+
+      if (!(await wait(2600, runId))) return;
+      showS2('Hadi şimdi hırsını çıkar! 🥊');
+      if (!(await wait(2200, runId))) return;
+      hideS2();
+
+      // 8. Bulut geçişi -> Sahne 3
+      cloudWipe.classList.add('closing');
+      if (!(await wait(1350, runId))) return;
+
+      scene2.classList.remove('active');
+      s2Floor.classList.remove('on');
+      startScene3(runId);
+
+      cloudWipe.classList.remove('closing');
+      cloudWipe.classList.add('parting');
+      if (!(await wait(1300, runId))) return;
+      cloudWipe.classList.remove('parting');
+    }
+
+    /* =========================================================================
+     * 7. SCENE 3: DUVARDAN DUVARA TEL ALİ SAVURMA OYUNU
+     *    - Ali kendiliğinden sekmez; oyuncu tutup savurur
+     *    - Sayaç, her SAVURUŞUN ilk sert çarpmasında 1 artar
+     *    - Her çarpmadan sonra Ali'nin başı döner (tutulamaz), balon okunabilsin diye
+     * ========================================================================= */
+    const scene3 = $('scene3');
+    const arenaBox = $('arenaBox');
+    const arenaCanvas = $('arenaCanvas');
+    const arenaCtx = arenaCanvas.getContext('2d');
+    const arenaFx = $('arenaFx');
+    const arenaStatus = $('arenaStatus');
+    const thoughtStrip = $('thoughtStrip');
+    const thoughtBubble = $('thoughtBubble');
+    const tbGhost = $('tbGhost');
+    const tbLive = $('tbLive');
+    const thoughtDots = [$('td1'), $('td2'), $('td3')];
+    const hitCounterText = $('hitCounterText');
+    const hitProgressBar = $('hitProgressBar');
+    const skipToLetterBtn = $('skipToLetterBtn');
+
+    const START_LINE = 'Beni tut, duvardan duvara savur! Hak ettim... 😅';
+    const FLING_LINES = [
+      'Ayy! Ama kızgınken bile çok güzelsin... 😍',
+      'Of belim! Yine de seni her şeyden çok seviyorum! ❤️',
+      'Kristalize bal senin kadar tatlı olamaz ki 🍯',
+      'Vur vur hak ettim... ama gülüşüne ölürüm! 💕',
+      'Duvar sertmiş ama tribin daha sert sevgilim! 😅',
+      "Bir daha 18'ini unutursam telefonumu yutarım! 🙈",
+      'İstediğin tatlıyı alıyorum söz, yeter ki gül! 🍰',
+    ];
+    const FINISH_LINE = 'Tamam, yeterince hırpalandım... Şimdi kalbimi dinle ❤️';
+    const IMPACT_WORDS = ['BAM!', 'PAT!', 'ÇAT!', 'BOOM!', 'AY!', 'PÜF!', 'TIK!'];
+
+    const TARGET_HITS = 7;
+    const MIN_THROW_SPEED = 7.5;     // px/kare: bundan yavaş bırakmak "savurma" sayılmaz
+    const IMPACT_MIN_SIDE = 3.4;
+    const IMPACT_MIN_FLOOR = 5.0;
+    const GRAVITY = 0.3;
+    const TYPE_MS = 26;
+
+    let arenaRaf = null;
+    let arenaLoopId = 0;
+    let arenaActive = false;
+    let arenaJumpingOut = false;   // Ali arenadan atlıyor
+    let gameDone = false;          // 7/7 tamam, yeni savurma yok
+    let hitCount = 0;
+    let lineIdx = 0;
+    let throwArmed = false;        // geçerli savurma yapıldı, ilk sert çarpma sayılacak
+    let weakUntil = 0;
+    let lastFrame = 0;
+    let pointerHistory = [];
+    let bubbleToken = 0;
+
+    const ali = {
+      x: 160, y: 160, vx: 0, vy: 0,
+      angle: 0, vAngle: 0,
+      scaleX: 1, scaleY: 1,
+      radius: 34,
+      dragging: false,
+      grabDx: 0, grabDy: 0,
+      tx: 160, ty: 160,
+      holdSwing: 0,
+      dizzyUntil: 0,
+      ouchUntil: 0,
+      hop: false,
+    };
+
+    function resizeArena() {
+      const rect = arenaBox.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      arenaCanvas.width = rect.width * dpr;
+      arenaCanvas.height = rect.height * dpr;
+      arenaCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function setStatus(kind, text) {
+      if (arenaStatus.dataset.kind === kind && arenaStatus.textContent === text) return;
+      arenaStatus.dataset.kind = kind;
+      arenaStatus.textContent = text;
+      arenaStatus.className = kind === 'ready' ? '' : kind;
+    }
+
+    // Balon metni: hayalet metin boyutu sabitler, canlı metin harf harf yazılır
+    async function sayBubble(text, runId) {
+      const token = ++bubbleToken;
+      tbGhost.textContent = text;
+      tbLive.textContent = '';
+      thoughtStrip.classList.add('show');
+      const chars = Array.from(text);
+      let out = '';
+      for (let i = 0; i < chars.length; i++) {
+        if (token !== bubbleToken || runId !== activeRunId) return false;
+        out += chars[i];
+        tbLive.textContent = out;
+        if (!(await wait(TYPE_MS, runId))) return false;
+      }
+      return token === bubbleToken;
+    }
+    function hideBubble() {
+      bubbleToken++;
+      thoughtStrip.classList.remove('show');
+    }
+
+    // Düşünce noktaları balondan Ali'ye doğru uzanır
+    function updateThoughtDots() {
+      const w = arenaBox.clientWidth;
+      const sx = w / 2;
+      const ex = clamp(ali.x, 24, w - 24);
+      const by = thoughtBubble.offsetHeight;
+      const sizes = [6, 9, 12];
+      const ys = [by + 7, by + 15, by + 25];
+      for (let i = 0; i < 3; i++) {
+        const t = (i + 1) / 4;
+        const d = thoughtDots[i];
+        d.style.width = d.style.height = `${sizes[i]}px`;
+        d.style.left = `${lerp(sx, ex, t) - sizes[i] / 2}px`;
+        d.style.top = `${ys[i]}px`;
+      }
+    }
+
+    function flashWall(side) {
+      const el = $(`wall${side}`);
+      if (!el) return;
+      el.classList.add('flash');
+      setTimeout(() => el.classList.remove('flash'), 220);
+      const dx = side === 'Left' ? -5 : side === 'Right' ? 5 : 0;
+      const dy = side === 'Top' ? -5 : side === 'Bottom' ? 5 : 0;
+      arenaBox.style.transform = `translate(${dx}px, ${dy}px)`;
+      setTimeout(() => { arenaBox.style.transform = 'translate(0, 0)'; }, 90);
+    }
+
+    function popImpactWord(x, y) {
+      const el = document.createElement('div');
+      el.className = 'impact-word';
+      el.textContent = IMPACT_WORDS[Math.floor(Math.random() * IMPACT_WORDS.length)];
+      const w = arenaBox.clientWidth;
+      const h = arenaBox.clientHeight;
+      el.style.left = `${clamp(x, 62, w - 62)}px`;
+      el.style.top = `${clamp(y, 40, h - 34)}px`;
+      el.style.setProperty('--r', `${(Math.random() * 24 - 12).toFixed(1)}deg`);
+      arenaFx.appendChild(el);
+      setTimeout(() => el.remove(), 800);
+    }
+
+    function drawSpark(ctx, x, y, r) {
+      ctx.beginPath();
+      ctx.moveTo(x, y - r);
+      ctx.quadraticCurveTo(x, y, x + r, y);
+      ctx.quadraticCurveTo(x, y, x, y + r);
+      ctx.quadraticCurveTo(x, y, x - r, y);
+      ctx.quadraticCurveTo(x, y, x, y - r);
+      ctx.fill();
+    }
+
+    function drawRagdollTelAli(ctx, now) {
+      const speed = Math.hypot(ali.vx, ali.vy);
+      const held = ali.dragging;
+      const dizzy = now < ali.dizzyUntil;
+      const ouch = now < ali.ouchUntil;
+      const resting = !held && speed < 0.8;
+      const flail = held ? Math.min(1.3, 0.3 + ali.holdSwing) : Math.min(1.4, speed / 9);
+      const t = now * 0.015;
+
+      ctx.save();
+      ctx.translate(ali.x, ali.y);
+      ctx.rotate(ali.angle);
+      ctx.scale(ali.scaleX, ali.scaleY);
+
+      ctx.strokeStyle = '#fff4f7';
+      ctx.lineWidth = 3.4;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.shadowColor = 'rgba(255, 133, 168, 0.7)';
+      ctx.shadowBlur = 10;
+
+      // Head
+      ctx.fillStyle = 'rgba(38, 16, 32, 0.92)';
+      ctx.beginPath();
+      ctx.arc(0, -18, 12.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      // Hair tuft
+      ctx.beginPath();
+      ctx.moveTo(-5, -30);
+      ctx.quadraticCurveTo(0, -37, 2, -30);
+      ctx.quadraticCurveTo(6, -36, 7, -29);
+      ctx.stroke();
+
+      // Face
+      ctx.shadowBlur = 0;
+      if (ouch) {
+        // Çarpma anı: > <  ve açık ağız
+        ctx.strokeStyle = '#fff4f7';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(-7.5, -22); ctx.lineTo(-3.5, -19.5); ctx.lineTo(-7.5, -17);
+        ctx.moveTo(7.5, -22); ctx.lineTo(3.5, -19.5); ctx.lineTo(7.5, -17);
+        ctx.stroke();
+        ctx.strokeStyle = '#ff85a8';
+        ctx.beginPath();
+        ctx.ellipse(0, -11.5, 3, 3.6, 0, 0, Math.PI * 2);
+        ctx.stroke();
+      } else if (dizzy) {
+        // Kalp gözler + sevimli gülümseme + dönen yıldızlar
+        ctx.fillStyle = '#ff4d7d';
+        ctx.save(); ctx.translate(-4.6, -20.8); drawHeart(ctx, 2.7); ctx.restore();
+        ctx.save(); ctx.translate(4.6, -20.8); drawHeart(ctx, 2.7); ctx.restore();
+        ctx.strokeStyle = '#ffd166';
+        ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        ctx.arc(0, -14.5, 4, 0.15 * Math.PI, 0.85 * Math.PI);
+        ctx.stroke();
+        ctx.fillStyle = '#ffd166';
+        for (let i = 0; i < 3; i++) {
+          const a = now * 0.006 + (i * Math.PI * 2) / 3;
+          drawSpark(ctx, Math.cos(a) * 24, -33 + Math.sin(a) * 6, 3.6);
+        }
+      } else if (held) {
+        ctx.fillStyle = '#fff4f7';
+        ctx.beginPath();
+        ctx.arc(-4.5, -19, 1.8, 0, Math.PI * 2);
+        ctx.arc(4.5, -19, 1.8, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = '#ff85a8';
+        ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        ctx.ellipse(0, -12.5, 2.8, 3.2, 0, 0, Math.PI * 2);
+        ctx.stroke();
+      } else {
+        ctx.fillStyle = '#fff4f7';
+        ctx.beginPath();
+        ctx.arc(-4.5, -19, 1.6, 0, Math.PI * 2);
+        ctx.arc(4.5, -19, 1.6, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = '#ff85a8';
+        ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        ctx.arc(0, -14.5, 4, 0.15 * Math.PI, 0.85 * Math.PI);
+        ctx.stroke();
+      }
+
+      // Limbs
+      ctx.strokeStyle = '#fff4f7';
+      ctx.lineWidth = 3.4;
+
+      // Torso
+      ctx.beginPath();
+      ctx.moveTo(0, -5);
+      ctx.lineTo(0, 18);
+      ctx.stroke();
+
+      // Kollar
+      ctx.beginPath();
+      if (ali.hop) {
+        // Arenadan atlarken kollar havada
+        ctx.moveTo(0, 1); ctx.lineTo(-14, -12); ctx.lineTo(-17, -24);
+        ctx.moveTo(0, 1); ctx.lineTo(14, -12); ctx.lineTo(17, -24);
+      } else if (held) {
+        // Tutulunca kollar yukarı, tutan ele uzanır
+        const w = Math.sin(t * 1.6) * 5 * flail;
+        ctx.moveTo(0, -1); ctx.lineTo(-13, -14 + w); ctx.lineTo(-10, -26 + w);
+        ctx.moveTo(0, -1); ctx.lineTo(13, -14 - w); ctx.lineTo(10, -26 - w);
+      } else if (resting) {
+        const b = Math.sin(now * 0.004) * 1.2;
+        ctx.moveTo(0, 1); ctx.lineTo(-12, 10 + b); ctx.lineTo(-13, 17 + b);
+        ctx.moveTo(0, 1); ctx.lineTo(12, 10 - b); ctx.lineTo(13, 17 - b);
+      } else {
+        const armWave = Math.sin(t * 2.2) * 14 * flail;
+        ctx.moveTo(0, 1); ctx.lineTo(-16, -4 + armWave);
+        ctx.moveTo(0, 1); ctx.lineTo(16, -4 - armWave);
+      }
+      ctx.stroke();
+
+      // Bacaklar
+      ctx.beginPath();
+      if (resting) {
+        ctx.moveTo(0, 18); ctx.lineTo(-8, 34);
+        ctx.moveTo(0, 18); ctx.lineTo(8, 34);
+      } else if (held) {
+        const sw = Math.sin(t * 1.4) * 5 * flail;
+        ctx.moveTo(0, 18); ctx.lineTo(-7 + sw, 34);
+        ctx.moveTo(0, 18); ctx.lineTo(7 + sw, 34);
+      } else {
+        const legWave = Math.cos(t * 2.4) * 14 * flail;
+        ctx.moveTo(0, 18); ctx.lineTo(-11 + legWave * 0.5, 34);
+        ctx.moveTo(0, 18); ctx.lineTo(11 - legWave * 0.5, 34);
+      }
+      ctx.stroke();
+
+      ctx.restore();
+    }
+
+    // Çarpma: efekt her zaman olur, SAYIM sadece geçerli savurmanın ilk sert çarpmasında
+    function onWallImpact(side, impactX, impactY, impactSpeed, runId, now) {
+      flashWall(side);
+      ali.ouchUntil = now + 320;
+      if (side === 'Left' || side === 'Right') { ali.scaleX = 0.72; ali.scaleY = 1.28; }
+      else { ali.scaleX = 1.28; ali.scaleY = 0.72; }
+
+      const rect = arenaBox.getBoundingClientRect();
+      spawnBurst(rect.left + impactX, rect.top + impactY, 12, ['#ff4d7d', '#ffd166', '#ff85a8'], true);
+      popImpactWord(impactX + (side === 'Left' ? 30 : side === 'Right' ? -30 : 0), impactY + (side === 'Top' ? 30 : side === 'Bottom' ? -30 : 0));
+
+      if (!throwArmed || gameDone || hitCount >= TARGET_HITS) return;
+      throwArmed = false;
+      hitCount++;
+      hitCounterText.textContent = `${hitCount} / ${TARGET_HITS} Savurma`;
+      hitProgressBar.style.width = `${Math.min(100, (hitCount / TARGET_HITS) * 100)}%`;
+
+      const msg = FLING_LINES[lineIdx % FLING_LINES.length];
+      lineIdx++;
+      const typingMs = Array.from(msg).length * TYPE_MS;
+      // Balon yazılıp okunana kadar Ali'nin başı döner ve tutulamaz
+      ali.dizzyUntil = now + 800 + typingMs + 1600;
+      sayBubble(msg, runId);
+
+      if (hitCount >= TARGET_HITS) {
+        gameDone = true;
+        hitProgressBar.classList.add('full');
+        finishGame(runId, ali.dizzyUntil);
+      }
+    }
+
+    async function finishGame(runId, dizzyEnd) {
+      spawnBurst(window.innerWidth / 2, arenaBox.getBoundingClientRect().top + 40, 26, ['#ff4d7d', '#ffd166', '#fff4f7'], true);
+      // Son savurma balonu rahatça okunsun
+      if (!(await wait(Math.max(0, dizzyEnd - performance.now()) + 400, runId))) return;
+      if (arenaJumpingOut) return;
+      const rect = arenaBox.getBoundingClientRect();
+      spawnBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 34, ['#ff4d7d', '#ffd166', '#fff4f7'], true);
+      await sayBubble(FINISH_LINE, runId);
+      if (!(await wait(2400, runId))) return;
+      if (arenaJumpingOut) return;
+      triggerJumpToScene4(runId);
+    }
+
+    function throwPrediction() {
+      // Bırakılırsa gidecek yol: noktalı parabol (duvara değene kadar)
+      const v = releaseVelocity();
+      if (!v || Math.hypot(v.vx, v.vy) < 2) return null;
+      const w = arenaBox.clientWidth, h = arenaBox.clientHeight, r = ali.radius;
+      let x = ali.x, y = ali.y, vx = v.vx, vy = v.vy;
+      const pts = [];
+      for (let i = 0; i < 60; i++) {
+        vy += GRAVITY; vx *= 0.996; vy *= 0.996;
+        x += vx; y += vy;
+        if (x < r || x > w - r || y < r || y > h - r) break;
+        if (i % 4 === 3) pts.push({ x, y });
+      }
+      return { pts, ok: Math.hypot(v.vx, v.vy) >= MIN_THROW_SPEED };
+    }
+
+    function releaseVelocity() {
+      const now = performance.now();
+      const recent = pointerHistory.filter((p) => now - p.t < 100);
+      if (!pointerHistory.length) return null;
+      if (recent.length < 2) return { vx: 0, vy: 0 };      // parmak uzun süredir duruyor
+      const first = recent[0];
+      const last = recent[recent.length - 1];
+      if (now - last.t > 70) return { vx: 0, vy: 0 };   // parmak durmuş: savurma yok
+      const dt = Math.max(16, last.t - first.t);
+      const k = 16.67 * 0.95;
+      return {
+        vx: clamp(((last.x - first.x) / dt) * k, -26, 26),
+        vy: clamp(((last.y - first.y) / dt) * k, -26, 26),
+      };
+    }
+
+    function arenaLoop(runId, loopId) {
+      if (!arenaActive || loopId !== arenaLoopId) return;
+      const w = arenaBox.clientWidth;
+      const h = arenaBox.clientHeight;
+      const now = performance.now();
+      const k = clamp((now - (lastFrame || now)) / 16.667, 0.4, 2.2);
+      lastFrame = now;
+
+      arenaCtx.clearRect(0, 0, w, h);
+      const r = ali.radius;
+
+      if (ali.dragging) {
+        // Parmağın ucunda sarkar: gecikmeli takip + sarkaç
+        const lagX = ali.tx - ali.x;
+        const lagY = ali.ty - ali.y;
+        ali.x += lagX * Math.min(1, 0.5 * k);
+        ali.y += lagY * Math.min(1, 0.5 * k);
+        ali.x = clamp(ali.x, r, w - r);
+        ali.y = clamp(ali.y, r, h - r);
+        const targetAngle = clamp(lagX * 0.035, -1.0, 1.0);
+        ali.angle += (targetAngle - ali.angle) * 0.22 * k;
+        ali.holdSwing += (Math.min(1.2, Math.hypot(lagX, lagY) / 22) - ali.holdSwing) * 0.2;
+      } else if (!arenaJumpingOut) {
+        ali.vy += GRAVITY * k;
+        const drag = Math.pow(0.996, k);
+        ali.vx *= drag; ali.vy *= drag;
+        ali.x += ali.vx * k;
+        ali.y += ali.vy * k;
+        ali.angle += ali.vAngle * k;
+        ali.vAngle *= Math.pow(0.985, k);
+        ali.holdSwing *= 0.9;
+
+        let onFloor = false;
+        if (ali.x - r < 0) {
+          const sp = Math.abs(ali.vx);
+          ali.x = r;
+          ali.vx = sp * 0.82;
+          ali.vAngle = (ali.vy * 0.03) || 0.15;
+          if (sp > IMPACT_MIN_SIDE) onWallImpact('Left', 6, ali.y, sp, runId, now);
+        } else if (ali.x + r > w) {
+          const sp = Math.abs(ali.vx);
+          ali.x = w - r;
+          ali.vx = -sp * 0.82;
+          ali.vAngle = -(ali.vy * 0.03) || -0.15;
+          if (sp > IMPACT_MIN_SIDE) onWallImpact('Right', w - 6, ali.y, sp, runId, now);
+        }
+        if (ali.y - r < 0) {
+          const sp = Math.abs(ali.vy);
+          ali.y = r;
+          ali.vy = sp * 0.82;
+          ali.vAngle = -(ali.vx * 0.03) || 0.12;
+          if (sp > IMPACT_MIN_SIDE) onWallImpact('Top', ali.x, 6, sp, runId, now);
+        } else if (ali.y + r >= h) {
+          const sp = Math.abs(ali.vy);
+          ali.y = h - r;
+          onFloor = true;
+          ali.vy = -sp * 0.5;
+          if (Math.abs(ali.vy) < 1.5) ali.vy = 0;
+          ali.vx *= Math.pow(0.9, k);          // zemin sürtünmesi: kaymaz, durur
+          ali.vAngle = ali.vx * 0.02;
+          if (sp > IMPACT_MIN_FLOOR) onWallImpact('Bottom', ali.x, h - 6, sp, runId, now);
+        }
+
+        // Durgunluk: zeminde dikilir (ya da başı dönerken hafifçe sallanır)
+        const resting = onFloor && Math.abs(ali.vy) < 0.6 && Math.abs(ali.vx) < 0.35;
+        if (resting) {
+          ali.vx = 0; ali.vy = 0; ali.vAngle = 0;
+          const a = ((ali.angle + Math.PI) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2) - Math.PI;
+          const target = now < ali.dizzyUntil ? Math.sin(now / 170) * 0.13 : 0;
+          ali.angle = lerp(a, target, 0.14 * k);
+        }
+      } else {
+        ali.angle *= 0.86;
+      }
+
+      // Squash & stretch geri döner
+      ali.scaleX += (1 - ali.scaleX) * 0.16;
+      ali.scaleY += (1 - ali.scaleY) * 0.16;
+
+      // Durum çipi
+      if (!arenaJumpingOut) {
+        if (gameDone) setStatus('dizzy', '💞 Kalbini dinle...');
+        else if (ali.dragging) setStatus('held', '🚀 Şimdi bırak!');
+        else if (now < ali.dizzyUntil) setStatus('dizzy', '😵 Başı dönüyor... dinle');
+        else if (now < weakUntil) setStatus('ready', '💪 Daha sert savur!');
+        else setStatus('ready', "✋ Beni tut, duvara savur!");
+      }
+
+      // Bırakılırsa gidecek yolun noktalı gösterimi
+      if (ali.dragging) {
+        const pr = throwPrediction();
+        if (pr) {
+          arenaCtx.save();
+          arenaCtx.fillStyle = pr.ok ? 'rgba(255, 209, 102, 0.85)' : 'rgba(255, 244, 247, 0.4)';
+          pr.pts.forEach((p, i) => {
+            arenaCtx.globalAlpha = 1 - i / (pr.pts.length + 3);
+            arenaCtx.beginPath();
+            arenaCtx.arc(p.x, p.y, 3.2, 0, Math.PI * 2);
+            arenaCtx.fill();
+          });
+          arenaCtx.restore();
+        }
+      }
+
+      drawRagdollTelAli(arenaCtx, now);
+      updateThoughtDots();
+      arenaRaf = requestAnimationFrame(() => arenaLoop(runId, loopId));
+    }
+
+    function getLocalPoint(e) {
+      const rect = arenaBox.getBoundingClientRect();
+      return { x: e.clientX - rect.left, y: e.clientY - rect.top };
+    }
+
+    arenaBox.addEventListener('pointerdown', (e) => {
+      if (!arenaActive || arenaJumpingOut || gameDone) return;
+      if (performance.now() < ali.dizzyUntil) return;     // başı dönerken tutulmaz
+      const pt = getLocalPoint(e);
+      if (Math.hypot(pt.x - ali.x, pt.y - ali.y) <= 62) {
+        ali.dragging = true;
+        ali.vx = 0; ali.vy = 0; ali.vAngle = 0;
+        ali.grabDx = ali.x - pt.x;
+        ali.grabDy = Math.min(ali.y - pt.y, 4);
+        ali.tx = ali.x; ali.ty = ali.y;
+        pointerHistory = [{ x: pt.x, y: pt.y, t: performance.now() }];
+        arenaBox.classList.add('holding');
+        arenaBox.setPointerCapture(e.pointerId);
+      }
+    });
+
+    arenaBox.addEventListener('pointermove', (e) => {
+      if (!ali.dragging) return;
+      const pt = getLocalPoint(e);
+      ali.tx = pt.x + ali.grabDx;
+      ali.ty = pt.y + ali.grabDy;
+      pointerHistory.push({ x: pt.x, y: pt.y, t: performance.now() });
+      if (pointerHistory.length > 8) pointerHistory.shift();
+    });
+
+    function releaseAli() {
+      if (!ali.dragging) return;
+      const v = releaseVelocity();
+      ali.dragging = false;
+      arenaBox.classList.remove('holding');
+      pointerHistory = [];
+      if (v) {
+        ali.vx = v.vx;
+        ali.vy = v.vy;
+        ali.vAngle = v.vx * 0.025;
+        if (Math.hypot(v.vx, v.vy) >= MIN_THROW_SPEED) {
+          throwArmed = true;
+        } else {
+          throwArmed = false;
+          weakUntil = performance.now() + 1400;
+        }
+      }
+    }
+    arenaBox.addEventListener('pointerup', releaseAli);
+    arenaBox.addEventListener('pointercancel', releaseAli);
+
+    skipToLetterBtn.addEventListener('click', () => {
+      if (!arenaActive || arenaJumpingOut) return;
+      gameDone = true;
+      triggerJumpToScene4(activeRunId);
+    });
+
+    function startScene3(runId) {
+      hitCount = 0;
+      lineIdx = 0;
+      arenaJumpingOut = false;
+      gameDone = false;
+      throwArmed = false;
+      weakUntil = 0;
+      hideBubble();
+      arenaFx.innerHTML = '';
+      hitCounterText.textContent = `0 / ${TARGET_HITS} Savurma`;
+      hitProgressBar.style.width = '0%';
+      hitProgressBar.classList.remove('full');
+
+      scene3.classList.remove('exit-fade');
+      scene3.style.transition = '';
+      scene3.style.transform = '';
+      scene3.style.opacity = '';
+      scene3.classList.add('active');
+
+      resizeArena();
+      // Ali zeminde dikilir; kendiliğinden sekmez
+      ali.x = arenaBox.clientWidth / 2;
+      ali.y = arenaBox.clientHeight - ali.radius;
+      ali.vx = 0; ali.vy = 0;
+      ali.angle = 0; ali.vAngle = 0;
+      ali.scaleX = 1; ali.scaleY = 1;
+      ali.dragging = false;
+      ali.hop = false;
+      ali.dizzyUntil = 0;
+      ali.ouchUntil = 0;
+      ali.holdSwing = 0;
+      pointerHistory = [];
+      arenaBox.classList.remove('holding');
+      setStatus('ready', "✋ Beni tut, duvara savur!");
+
+      arenaActive = true;
+      lastFrame = 0;
+      if (arenaRaf) cancelAnimationFrame(arenaRaf);
+      arenaLoopId++;
+      arenaLoop(runId, arenaLoopId);
+
+      (async () => {
+        if (!(await wait(700, runId))) return;
+        if (hitCount === 0) sayBubble(START_LINE, runId);
+      })();
+    }
+
+    /* =========================================================================
+     * 8. SAHNE 3 -> 4 GEÇİŞİ: Ali çömelir, zıplar, arenanın dibinden aşağı dalar
+     * ========================================================================= */
+    const scene4 = $('scene4');
+    const letterCardWrap = $('letterCardWrap');
+    const s4TelAli = $('s4TelAli');
+    const s4Inner = s4TelAli.querySelector('svg');
+    const s4ReactionBubble = $('s4ReactionBubble');
+    const s4AliHeart = $('s4AliHeart');
+    const s4AliSweat = $('s4AliSweat');
+    const s4FaceHappy = $('s4FaceHappy');
+    const s4FaceShock = $('s4FaceShock');
+
+    const letterScroll = $('letterScroll');
+    const letterText = $('letterText');
+    const choicePanel = $('choicePanel');
+    const choiceButtons = $('choiceButtons');
+    const moodBadge = $('moodBadge');
+    const whatsappBtn = $('whatsappBtn');
+    const replayAllBtn = $('replayAllBtn');
+
+    async function triggerJumpToScene4(runId) {
+      if (arenaJumpingOut) return;
+      arenaJumpingOut = true;
+      gameDone = true;
+      ali.dragging = false;
+      arenaBox.classList.remove('holding');
+      ali.vx = 0; ali.vy = 0; ali.vAngle = 0;
+      hideBubble();
+      setStatus('dizzy', '🏃 Kalbine koşuyor...');
+
+      const h = arenaBox.clientHeight;
+      const y0 = ali.y;
+      const t0 = performance.now();
+      await new Promise((res) => {
+        const step = (now) => {
+          if (runId !== activeRunId) return res();
+          const t = now - t0;
+          ali.angle *= 0.85;
+          if (t < 280) {                      // çömel
+            const p = easeOut(t / 280);
+            ali.scaleX = 1 + 0.25 * p; ali.scaleY = 1 - 0.28 * p;
+          } else if (t < 640) {               // yukarı sıçra
+            const p = easeOut((t - 280) / 360);
+            ali.hop = true;
+            ali.scaleX = 0.88; ali.scaleY = 1.2;
+            ali.y = y0 - 80 * p;
+          } else if (t < 1130) {              // aşağı dal
+            const p = easeIn((t - 640) / 490);
+            ali.scaleX = 0.85; ali.scaleY = 1.22;
+            ali.y = (y0 - 80) + (h + 110 - (y0 - 80)) * p;
+          } else return res();
+          requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      });
+      if (runId !== activeRunId) return;
+
+      arenaActive = false;
+      if (arenaRaf) cancelAnimationFrame(arenaRaf);
+      ali.hop = false;
+
+      // Kamera aşağı kayar: sahne 3 yukarı çıkar, sahne 4 alttan yükselir
+      scene3.style.transition = 'transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.75s ease';
+      scene3.style.transform = 'translateY(-100dvh)';
+      scene3.style.opacity = '0';
+
+      resetScene4();
+      scene4.classList.add('active', 'rising');
+      slowMoFactor = 0.45;
+
+      if (!(await wait(760, runId))) return;
+      scene3.classList.remove('active');
+
+      // Düşmeye devam eden Ali kartın üstüne gelir: iner, ezilir, zıplar, oturur
+      const dropDur = 1000;
+      const dropAnim = s4TelAli.animate([
+        { transform: 'translateX(-50%) translateY(-100vh)', easing: 'cubic-bezier(0.55, 0.05, 0.9, 0.6)', offset: 0 },
+        { transform: 'translateX(-50%) translateY(6px)', easing: 'ease-out', offset: 0.64 },
+        { transform: 'translateX(-50%) translateY(-18px)', easing: 'ease-in', offset: 0.8 },
+        { transform: 'translateX(-50%) translateY(0px)', offset: 1 },
+      ], { duration: dropDur, fill: 'forwards' });
+      if (!(await wait(dropDur * 0.64, runId))) return;
+
+      // İniş: kart çöker, Ali ezilir
+      letterCardWrap.classList.add('dip-impact');
+      s4Inner.classList.add('squash');
+      const cardRect = letterCardWrap.getBoundingClientRect();
+      spawnBurst(cardRect.left + cardRect.width / 2, cardRect.top, 20, ['#ff4d7d', '#ffd166', '#fff4f7'], true);
+      if (!(await wait(240, runId))) return;
+      letterCardWrap.classList.remove('dip-impact');
+      if (!(await wait(dropDur * 0.36 + 100, runId))) return;
+      s4TelAli.style.transform = 'translateX(-50%) translateY(0px)';
+      dropAnim.cancel();
+      s4Inner.classList.remove('squash');
+      s4Inner.classList.add('hop');
+
+      if (!(await wait(700, runId))) return;
+      s4Inner.classList.remove('hop');
+      playScene4Letter(runId);
+    }
+
+    /* =========================================================================
+     * 9. SAHNE 4: ETKİLEŞİMLİ MEKTUP
+     * ========================================================================= */
+    const LETTER_SEGMENTS = [
+      {
+        text: "Bugün ayın 18'i... Bizim hikâyemizin başladığı, takvimdeki tüm diğer günlerden daha anlamlı olan o özel gün. Gece yarısını kaçırıp seni beklettiğim ve o an yanında olamadığım için kendime çok kızıyorum. Çünkü bilmeni isterim ki, ",
+        choices: [
+          { label: "❤️ seni her şeyden, herkesten çok seviyorum", text: "seni her şeyden, herkesten çok seviyorum", type: "romantic", react: "Eridim bittim şuracıkta! 🥹❤️" },
+          { label: "😤 defol git", text: "defol git", type: "tripli", react: "Gidemem, kalbim sende kaldı! 😭" },
+          { label: "🙄 seni sevmiyorum git", text: "seni sevmiyorum git", type: "tripli", react: "Yalan söylüyorsun, gözlerinden belli! 😏" },
+        ],
+      },
+      {
+        text: ". Zaman bazen elimden kayıp gidiyor, bazen dalgınlığıma yenik düşüyorum ama seninle geçirdiğim her bir gün, her bir kahkaha ve hatta şu an attığın en tatlı trip bile benim için dünyalara bedel. Gözlerinin içine her baktığımda ",
+        choices: [
+          { label: "❤️ iyi ki hayatımdasın, iyi ki benimsin diyorum", text: "iyi ki hayatımdasın, iyi ki benimsin diyorum", type: "romantic", react: "Kalbim küt küt atıyor şu an! 💓" },
+          { label: "🍯 keşke kristalize bal yerine bana baksaydın diyorum", text: "keşke kristalize bal yerine bana baksaydın diyorum", type: "tripli", react: "Bal videosunu sonsuza dek sildim! 🍯🚫" },
+          { label: "😒 sus konuşma, hâlâ tripliyim diyorum", text: "sus konuşma, hâlâ tripliyim diyorum", type: "tripli", react: "Tamam sustum... ama çok tatlısın! 🤐💕" },
+        ],
+      },
+      {
+        text: ". Senin sesini duymadan geçen bir gün bile eksik kalıyor; en yorgun anımda bana güç veren, en sıradan günü bile güzelleştiren tek şey senin varlığın. Bugün ufak bir gol yemiş olabilirim ama kalbimdeki yerin bir milim bile değişmedi, aksine her geçen 18'de ",
+        choices: [
+          { label: "❤️ sana olan sevgim daha da büyüyor", text: "sana olan sevgim daha da büyüyor", type: "romantic", react: "İşte benim aşkım ya! 🥹🌹" },
+          { label: "🏃‍♂️ senin yüzünden sabrım sınanıyor, git başımdan", text: "senin yüzünden sabrım sınanıyor, git başımdan", type: "tripli", react: "Başının etini yemeye devam edeceğim! 😅" },
+          { label: "🍰 tatlı ısmarlamadan affetmem, ona göre", text: "tatlı ısmarlamadan affetmem, ona göre", type: "tripli", react: "En kral tatlı feda olsun sana! 🍰✨" },
+        ],
+      },
+      {
+        text: ". Birlikte kurduğumuz hayaller, yan yana sessizce otururken bile hissettiğim o huzur ve bana kattığın tüm güzellikler için sana ne kadar teşekkür etsem az. Bundan sonraki tüm 18'lerimizde sadece takvimlerde değil, her saniyemde ",
+        choices: [
+          { label: "❤️ elini hiç bırakmadan yanında olacağım", text: "elini hiç bırakmadan yanında olacağım", type: "romantic", react: "Söz veriyorum, hep yanındayım! 🤝❤️" },
+          { label: "🚫 defol git, bir daha da unutma", text: "defol git, bir daha da unutma", type: "tripli", react: "Telefonuma 18 tane alarm kurdum bile! ⏰😭" },
+          { label: "🤨 alarm kurmazsan yüzünü bile göstermeyeceğim", text: "alarm kurmazsan yüzünü bile göstermeyeceğim", type: "tripli", react: "Alarmlar kuruldu, yüzünü saklama! 🙈" },
+        ],
+      },
+      {
+        text: ". Şimdi tüm bu satırları okurken o güzel yüzünde küçücük de olsa bir tebessüm oluştuysa eğer, bil ki bu benim için dünyanın en büyük hediyesi. Son bir soru: Bu dalgın ama sana deliler gibi âşık sevgilini ",
+        choices: [
+          { label: "❤️ affettim gitti, 18'imiz kutlu olsun sevgilim ❤️", text: "affettim gitti, 18'imiz kutlu olsun sevgilim ❤️", type: "romantic", react: "YAŞASINNN! En mutlu günüm! 🎉❤️" },
+          { label: "😤 affetmedim, biraz daha sürün bakayım", text: "affetmedim, biraz daha sürün bakayım", type: "tripli", react: "Senin için sürünmek bile güzel! 😂💕" },
+          { label: "🍫 en sevdiğim tatlıyı alırsan belki affederim", text: "en sevdiğim tatlıyı alırsan belki affederim", type: "tripli", react: "Anlaştık! Tatlı borcum olsun! 🍫✨" },
+        ],
+      },
+    ];
+
+    const CLOSING_LINE = " — İyi ki varsın, 18'imiz kutlu olsun. Seni çok seviyorum.";
+
+    let assembledPlainText = '';
+    let romanticCount = 0;
+    let tripliCount = 0;
+    let reactionTimer = null;
+
+    function resetScene4() {
+      cleanupFinale();
+      letterText.innerHTML = '';
+      assembledPlainText = '';
+      romanticCount = 0;
+      tripliCount = 0;
+      choicePanel.classList.add('hidden');
+      s4ReactionBubble.classList.remove('show');
+      clearTimeout(reactionTimer);
+      s4Inner.classList.remove('squash', 'hop', 'jolt', 'crouch');
+      s4TelAli.style.visibility = '';
+      s4TelAli.style.transition = 'none';
+      s4TelAli.style.transform = 'translateX(-50%) translateY(-100vh)';
+      setS4Mood('neutral');
+      scene4.style.transition = '';
+      scene4.style.opacity = '';
+    }
+
+    function setS4Mood(mood) {
+      const heart = mood === 'romantic';
+      const shock = mood === 'tripli';
+      s4AliHeart.setAttribute('opacity', heart ? '1' : '0');
+      s4AliSweat.setAttribute('opacity', shock ? '1' : '0');
+      s4FaceHappy.setAttribute('opacity', shock ? '0' : '1');
+      s4FaceShock.setAttribute('opacity', shock ? '1' : '0');
+    }
+
+    // Ali tepki verir: konuşur, yüzü ve vücudu değişir, sonra sakinleşir
+    function showAliReaction(text, type, hold = 2600) {
+      s4ReactionBubble.textContent = text;
+      s4ReactionBubble.classList.add('show');
+      setS4Mood(type);
+      s4Inner.classList.remove('hop', 'jolt');
+      void s4Inner.getBoundingClientRect();
+      s4Inner.classList.add(type === 'romantic' ? 'hop' : 'jolt');
+      if (type === 'romantic') {
+        const r = s4TelAli.getBoundingClientRect();
+        spawnBurst(r.left + r.width / 2, r.top + 14, 8, ['#ff4d7d', '#ff85a8'], true);
+      }
+      clearTimeout(reactionTimer);
+      reactionTimer = setTimeout(() => {
+        s4ReactionBubble.classList.remove('show');
+        setS4Mood('neutral');
+      }, hold);
+    }
+
+    async function typeLetterChunk(text, className, runId, speed = 44) {
+      let cursor = letterText.querySelector('.tw-cursor');
+      if (!cursor) {
+        cursor = document.createElement('span');
+        cursor.className = 'tw-cursor';
+        letterText.appendChild(cursor);
+      }
+
+      const container = className ? document.createElement('span') : null;
+      if (container) {
+        container.className = className;
+        letterText.insertBefore(container, cursor);
+      }
+
+      for (let i = 0; i < text.length; i++) {
+        if (runId !== activeRunId) return false;
+        const ch = text[i];
+        assembledPlainText += ch;
+        // Okuyucu yukarı kaydırdıysa zorla aşağı çekme
+        const stick = letterScroll.scrollHeight - letterScroll.scrollTop - letterScroll.clientHeight < 48;
+        if (container) container.textContent += ch;
+        else letterText.insertBefore(document.createTextNode(ch), cursor);
+        if (stick) letterScroll.scrollTop = letterScroll.scrollHeight;
+        const delay = (ch === '.' || ch === ',') ? speed * 2.6 : speed;
+        if (!(await wait(delay, runId))) return false;
+      }
+      return true;
+    }
+
+    function waitForChoice(choices, runId) {
+      return new Promise((resolve) => {
+        choiceButtons.innerHTML = '';
+        choices.forEach((opt) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'choice-btn';
+          btn.textContent = opt.label;
+          btn.addEventListener('click', () => {
+            if (runId !== activeRunId) return;
+            choicePanel.classList.add('hidden');
+            resolve(opt);
+          });
+          choiceButtons.appendChild(btn);
+        });
+        choicePanel.classList.remove('hidden');
+      });
+    }
+
+    async function playScene4Letter(runId) {
+      for (const seg of LETTER_SEGMENTS) {
+        if (!(await typeLetterChunk(seg.text, null, runId, 44))) return;
+        const picked = await waitForChoice(seg.choices, runId);
+        if (runId !== activeRunId) return;
+
+        if (picked.type === 'romantic') romanticCount++;
+        else tripliCount++;
+
+        showAliReaction(picked.react, picked.type);
+        const cls = picked.type === 'romantic' ? 'choice-romantic' : 'choice-tripli';
+        if (!(await typeLetterChunk(picked.text, cls, runId, 38))) return;
+      }
+
+      if (!(await typeLetterChunk(CLOSING_LINE, null, runId, 48))) return;
+      const cursor = letterText.querySelector('.tw-cursor');
+      if (cursor) cursor.remove();
+
+      if (tripliCount === 0) moodBadge.textContent = '💖 Yumuşacık Kalpli Sevgili';
+      else if (romanticCount >= tripliCount) moodBadge.textContent = '🌶️ Tatlı Sert Tripli Mod';
+      else moodBadge.textContent = '🔥 Tam Gaz Huysuz Ama Çok Sevilen';
+
+      playKissFinale(runId);
+    }
+
+    /* =========================================================================
+     * 10. FİNAL: TEL ALİ EKRANA DOĞRU BÜYÜR, GÖZLERİNİ KAPATIR VE ÖPER
+     * ========================================================================= */
+    const kissStage = $('kissStage');
+    const kissDim = $('kissDim');
+    const kissFlash = $('kissFlash');
+    const kissRipples = [$('kissRipple1'), $('kissRipple2')];
+    const kissAliWrap = $('kissAliWrap');
+    const kissMark = $('kissMark');
+    const kissEnd = $('kissEnd');
+    const kissActions = $('kissActions');
+    let kissAnims = [];
+    let kissIdleTimer = null;
+
+    function kAnim(el, frames, opts) {
+      const a = el.animate(frames, { fill: 'forwards', ...opts });
+      kissAnims.push(a);
+      return a;
+    }
+    async function kDone(a, runId) {
+      try { await a.finished; } catch (e) { return false; }
+      return runId === activeRunId;
+    }
+    function setKissFace(eyes, mouth) {
+      const set = (id, on) => $(id).setAttribute('opacity', on ? '1' : '0');
+      set('kEyesOpen', eyes === 'open');
+      set('kEyesClosed', eyes === 'closed');
+      set('kEyesWink', eyes === 'wink');
+      set('kMouthSmile', mouth === 'smile');
+      set('kMouthBig', mouth === 'big');
+      set('kMouthPucker', mouth === 'pucker');
+    }
+    function cleanupFinale() {
+      clearInterval(kissIdleTimer);
+      kissIdleTimer = null;
+      kissAnims.forEach((a) => { try { a.cancel(); } catch (e) {} });
+      kissAnims = [];
+      kissStage.classList.remove('on');
+      kissAliWrap.style.opacity = '';
+      kissActions.classList.remove('live');
+      kissEnd.style.paddingTop = '';
+      setKissFace('open', 'smile');
+    }
+
+    async function playKissFinale(runId) {
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      const cx = vw / 2;
+      const cy = vh / 2;
+
+      // 1. Okuyucu son satırı bir an soluklansın
+      if (!(await wait(1600, runId))) return;
+
+      // 2. Ali fark eder, gerinir ve fısıldar
+      s4Inner.classList.remove('hop', 'jolt');
+      s4Inner.classList.add('crouch');
+      showAliReaction('Son bir şey kaldı... 💋', 'romantic', 2400);
+      if (!(await wait(1800, runId))) return;
+
+      // 3. Ali kartın üstünden fırlar ve ekrana doğru uçmaya başlar
+      const HEAD_D = 161.2;                                  // büyük Ali'nin kafa çapı (1x'te px)
+      const headDiam = Math.min(vw * 0.84, vh * 0.64);
+      const sT = headDiam / HEAD_D;                          // öpüş anındaki ölçek
+      const s0 = (23 * (86 / 96)) / HEAD_D;                  // küçük Ali'nin ölçeği
+      const sr = s4TelAli.getBoundingClientRect();
+      const dx0 = sr.left + sr.width * (48 / 96) - cx;
+      const dy0 = sr.top + sr.height * (34 / 118) - cy;
+      const T = (x, y, s, r = 0) => `translate(${x}px, ${y}px) scale(${s}) rotate(${r}deg)`;
+
+      setKissFace('open', 'big');
+      kissStage.classList.add('on');
+      kissAliWrap.style.opacity = '1';
+      s4TelAli.style.visibility = 'hidden';
+      s4ReactionBubble.classList.remove('show');
+      kAnim(kissDim, [{ opacity: 0 }, { opacity: 1 }], { duration: 1300, easing: 'ease' });
+      scene4.style.transition = 'opacity 1.3s ease';
+      scene4.style.opacity = '0.06';
+      slowMoFactor = 1;
+
+      const flight = kAnim(kissAliWrap, [
+        { transform: T(dx0, dy0, s0, 0), easing: 'cubic-bezier(0.2, 0.7, 0.3, 1)', offset: 0 },
+        { transform: T(dx0 * 0.85, dy0 - 70, s0 * 1.7, -10), easing: 'ease-in-out', offset: 0.2 },
+        { transform: T(dx0 * 0.3, dy0 * 0.3 - 30, sT * 0.3, 8), easing: 'cubic-bezier(0.5, 0, 0.7, 1)', offset: 0.55 },
+        { transform: T(0, 0, sT * 0.74, 0), offset: 1 },
+      ], { duration: 1900 });
+      (async () => {
+        const t0 = performance.now();
+        while (performance.now() - t0 < 1700) {
+          const r = kissAliWrap.getBoundingClientRect();
+          spawnBurst(r.left + r.width * 0.5, r.top + r.height * 0.4, 2, ['#ff85a8', '#ffd166'], true);
+          if (!(await wait(190, runId))) return;
+        }
+      })();
+      if (!(await kDone(flight, runId))) return;
+
+      // 4. Gözlerini kapatır, yanakları kızarır, dudaklarını büzer
+      setKissFace('closed', 'pucker');
+      kAnim($('kBlush'), [{ opacity: 0 }, { opacity: 1 }], { duration: 700 });
+      kAnim($('kMouthPucker'), [{ transform: 'scale(1)' }, { transform: 'scale(1.18, 0.92)' }, { transform: 'scale(1)' }], { duration: 300, iterations: 2 });
+      const sway = kAnim(kissAliWrap, [
+        { transform: T(0, 0, sT * 0.74, 0) },
+        { transform: T(0, 3, sT * 0.76, -4) },
+        { transform: T(0, 0, sT * 0.78, 3) },
+        { transform: T(0, 0, sT * 0.8, 0) },
+      ], { duration: 950, easing: 'ease-in-out' });
+      if (!(await kDone(sway, runId))) return;
+
+      // 5. Elleri cama dayar ve öne doğru eğilir (ekrana yaklaşır)
+      kAnim($('kHands'), [
+        { opacity: 0, transform: 'translateY(24px) scale(0.6)' },
+        { opacity: 1, transform: 'translateY(-4px) scale(1.12)' },
+        { opacity: 1, transform: 'translateY(0) scale(1)' },
+      ], { duration: 400, easing: 'ease-out' });
+      const lean = kAnim(kissAliWrap, [
+        { transform: T(0, 0, sT * 0.8, 0), easing: 'cubic-bezier(0.55, 0, 0.95, 0.5)' },
+        { transform: T(0, -4, sT * 1.0, 2) },
+      ], { duration: 760 });
+      if (!(await kDone(lean, runId))) return;
+
+      // 6. TEMAS: dudaklar cama basılır, flaş, dalga, öpücük izi, kalpler
+      const lr = $('kMouthPucker').getBoundingClientRect();
+      const lcx = lr.left + lr.width / 2;
+      const lcy = lr.top + lr.height / 2;
+      const fr = kissMark.getBoundingClientRect();            // final ekranındaki doğal konumu
+      const fcx = fr.left + fr.width / 2;
+      const fcy = fr.top + fr.height / 2;
+      const sc0 = Math.max(120, lr.width * 2.3) / fr.width;
+      const markAt = (s) => `translate(${lcx - fcx}px, ${lcy - fcy}px) scale(${s})`;
+
+      const press = kAnim(kissAliWrap, [
+        { transform: T(0, -4, sT * 1.0, 2) },
+        { transform: `translate(0px, 2px) scale(${sT * 1.1}, ${sT * 1.03}) rotate(0deg)` },
+      ], { duration: 150, easing: 'ease-out' });
+      playSmooch(1);
+      kissFlash.style.setProperty('--fx', `${lcx}px`);
+      kissFlash.style.setProperty('--fy', `${lcy}px`);
+      kAnim(kissFlash, [{ opacity: 0 }, { opacity: 1, offset: 0.18 }, { opacity: 0 }], { duration: 650 });
+      kissRipples.forEach((rp, i) => {
+        rp.style.left = `${lcx}px`;
+        rp.style.top = `${lcy}px`;
+        kAnim(rp, [
+          { opacity: 0.9, transform: 'scale(0.3)' },
+          { opacity: 0, transform: `scale(${3.2 + i})` },
+        ], { duration: 800 + i * 150, delay: i * 140, easing: 'ease-out' });
+      });
+      kAnim(kissMark, [
+        { opacity: 0, transform: markAt(sc0 * 0.3) },
+        { opacity: 1, transform: markAt(sc0 * 1.25), offset: 0.55 },
+        { opacity: 1, transform: markAt(sc0) },
+      ], { duration: 460, easing: 'cubic-bezier(0.34, 1.56, 0.64, 1)' });
+      kAnim(kissStage, [
+        { transform: 'translate(0, 0)' },
+        { transform: 'translate(-5px, 3px)' },
+        { transform: 'translate(4px, -3px)' },
+        { transform: 'translate(-2px, 2px)' },
+        { transform: 'translate(0, 0)' },
+      ], { duration: 280 });
+      spawnBurst(lcx, lcy, 46, ['#ff4d7d', '#ff85a8', '#ffd166', '#fff4f7'], true);
+      if (!(await kDone(press, runId))) return;
+      kAnim($('kMouthPucker'), [{ transform: 'scale(1)' }, { transform: 'scale(1.2, 0.9)' }, { transform: 'scale(1)' }], { duration: 320, iterations: 2 });
+      if (!(await wait(520, runId))) return;
+      spawnBurst(lcx, lcy, 18, ['#ff4d7d', '#ff85a8', '#fff4f7'], true);
+      if (!(await wait(420, runId))) return;
+
+      // 7. Geri çekilir: göz kırpar, kocaman gülümser (ikinci ufak "mwah")
+      setKissFace('wink', 'big');
+      kAnim($('kHands'), [{ opacity: 1 }, { opacity: 0, transform: 'translateY(20px) scale(0.7)' }], { duration: 320 });
+      playSmooch(0.45);
+      const back = kAnim(kissAliWrap, [
+        { transform: `translate(0px, 2px) scale(${sT * 1.1}, ${sT * 1.03}) rotate(0deg)`, easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)' },
+        { transform: T(0, 0, sT * 0.62, -3) },
+      ], { duration: 950 });
+      if (!(await kDone(back, runId))) return;
+      spawnBurst(cx, cy - vh * 0.06, 16, ['#ff4d7d', '#ffd166', '#fff4f7'], true);
+      if (!(await wait(700, runId))) return;
+
+      // 8. Final yerleşimi: Ali yukarı, öpücük izi yerine süzülür, başlık ve butonlar gelir
+      const headFinal = clamp(Math.min(vw * 0.3, vh * 0.17), 92, 150);
+      const sF = headFinal / HEAD_D;
+      const finalHeadY = headFinal / 2 + Math.max(44, vh * 0.06);
+      // Öpücük izinin doğal konumu padding ile belirlenir; padding değişince iz kaymasın diye
+      // animasyonun başlangıç ofsetini aradaki farkla düzeltiyoruz (FLIP).
+      const natTop = parseFloat(getComputedStyle(kissEnd).paddingTop);
+      const newTop = finalHeadY + 188 * sF;
+      kissEnd.style.paddingTop = `${newTop}px`;
+
+      const moveAli = kAnim(kissAliWrap, [
+        { transform: T(0, 0, sT * 0.62, -3), easing: 'cubic-bezier(0.45, 0, 0.2, 1)' },
+        { transform: T(0, finalHeadY - cy, sF, 0) },
+      ], { duration: 1200 });
+      kAnim(kissMark, [
+        { opacity: 1, transform: `translate(${lcx - fcx}px, ${lcy - fcy - (newTop - natTop)}px) scale(${sc0})`, easing: 'cubic-bezier(0.45, 0, 0.2, 1)' },
+        { opacity: 1, transform: 'translate(0px, 0px) scale(1)' },
+      ], { duration: 1200 });
+      const reveal = (el, delay) => kAnim(el, [
+        { opacity: 0, transform: 'translateY(16px)' },
+        { opacity: 1, transform: 'translateY(0)' },
+      ], { duration: 700, delay, easing: 'ease-out' });
+      reveal($('kissTitle'), 650);
+      reveal($('kissSub'), 950);
+      reveal($('moodBadge'), 1250);
+      const actionsAnim = reveal(kissActions, 1550);
+      if (!(await kDone(moveAli, runId))) return;
+      spawnBurst(cx * 0.5, vh * 0.3, 20, ['#ff4d7d', '#ffd166', '#ff85a8', '#fff4f7'], true);
+      spawnBurst(cx * 1.5, vh * 0.3, 20, ['#ff4d7d', '#ffd166', '#ff85a8', '#fff4f7'], true);
+      if (!(await kDone(actionsAnim, runId))) return;
+      kissActions.classList.add('live');
+
+      // 9. Final: Ali nazikçe süzülür, ara sıra kalpler yollar, öpücük izi nefes alır
+      kAnim(kissAliWrap, [
+        { transform: T(0, finalHeadY - cy, sF, 0) },
+        { transform: T(0, finalHeadY - cy - 7, sF, 2) },
+      ], { duration: 1800, direction: 'alternate', iterations: Infinity, easing: 'ease-in-out' });
+      kAnim(kissMark, [
+        { transform: 'translate(0px, 0px) scale(1)' },
+        { transform: 'translate(0px, 0px) scale(1.06)' },
+      ], { duration: 1500, direction: 'alternate', iterations: Infinity, easing: 'ease-in-out' });
+      kissIdleTimer = setInterval(() => {
+        if (runId !== activeRunId) return clearInterval(kissIdleTimer);
+        spawnBurst(cx + (Math.random() - 0.5) * 120, finalHeadY, 4, ['#ff4d7d', '#ff85a8'], true);
+      }, 2400);
+    }
+
+    whatsappBtn.addEventListener('click', () => {
+      const url = `https://wa.me/?text=${encodeURIComponent(assembledPlainText)}`;
+      window.open(url, '_blank');
+    });
+
+    /* =========================================================================
+     * 11. MASTER START & REPLAY
+     * ========================================================================= */
+    function startFromBeginning() {
+      clearAllTimers();
+      activeRunId++;
+      const runId = activeRunId;
+
+      arenaActive = false;
+      arenaLoopId++;
+      if (arenaRaf) cancelAnimationFrame(arenaRaf);
+      hideBubble();
+      clearTimeout(reactionTimer);
+      cleanupFinale();
+      slowMoFactor = 1;
+
+      scene1.classList.remove('active', 'exit-fade');
+      scene2.classList.remove('active');
+      scene3.classList.remove('active');
+      scene3.style.transition = '';
+      scene3.style.transform = '';
+      scene3.style.opacity = '';
+      scene4.classList.remove('active', 'rising');
+      scene4.style.transition = '';
+      scene4.style.opacity = '';
+      s4TelAli.style.visibility = '';
+
+      playScene1(runId);
+    }
+
+    document.getElementById('startBtn').addEventListener('click', () => {
+      const curtain = document.getElementById('splashCurtain');
+      curtain.classList.add('hide');
+      MusicEngine.start();
+      setTimeout(() => { curtain.style.display = 'none'; }, 900);
+      startFromBeginning();
+    });
+
+    replayAllBtn.addEventListener('click', () => {
+      startFromBeginning();
+    });
+
+    window.addEventListener('resize', () => {
+      resizeCanvases();
+      if (arenaActive) {
+        resizeArena();
+        const r = ali.radius;
+        ali.x = clamp(ali.x, r, arenaBox.clientWidth - r);
+        ali.y = clamp(ali.y, r, arenaBox.clientHeight - r);
+      }
+    });
+
+    window.onload = function () {
+      resizeCanvases();
+      initAmbient();
+      renderAmbientAndFx();
+    };
+  </script>
+</body>
+</html>
